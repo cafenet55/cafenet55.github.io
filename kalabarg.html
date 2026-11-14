@@ -414,7 +414,7 @@
       color: #ffffff;
     }
 
-    /* ================= بخش پیام‌گیر طلوع (هماهنگ با تم صفحه) ================= */
+    /* بخش پیام‌گیر طلوع */
     .contact-hero-box {
       background: linear-gradient(155deg, #0f172a 0%, #172554 100%);
       color: #ffffff;
@@ -591,612 +591,184 @@
       color: var(--c);
     }
 
-    .m-card h3 {
-      font-size: 1.1rem;
-      font-weight: 900;
-    }
-
-    .m-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      font-size: 0.85rem;
-    }
-
-    .m-row span {
-      color: var(--text-muted);
-      font-size: 0.78rem;
-    }
-
-    .m-row b {
-      font-weight: 700;
-      direction: ltr;
-    }
-
-    .copy-mini {
-      border: 0;
-      background: transparent;
-      color: var(--c);
-      cursor: pointer;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .copy-mini:hover {
-      background: color-mix(in srgb, var(--c) 14%, transparent);
-    }
-
-    .m-save {
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .m-pi {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      background: color-mix(in srgb, var(--c) 14%, transparent);
-      color: var(--c);
-    }
-
-    .m-pt {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .m-pt small {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .m-pt strong {
-      display: block;
-      font-size: 13px;
+    .m-name {
+      font-size: 1.05rem;
       font-weight: 800;
+      color: var(--primary);
     }
 
-    .m-dl {
-      flex: 1 1 100%;
-      text-align: center;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: var(--c);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .m-dl:hover {
-      filter: brightness(1.08);
+    .m-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
     }
 
     .m-btn {
-      margin-top: 0.7rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 11px;
+      gap: 8px;
+      width: 100%;
+      padding: 0.75rem;
       border-radius: 12px;
+      color: #ffffff;
       font-weight: 800;
       font-size: 0.9rem;
-      color: #ffffff;
       background: var(--c);
-      transition: filter 0.2s;
+      transition: opacity 0.2s, transform 0.2s;
     }
 
     .m-btn:hover {
-      filter: brightness(1.08);
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
 
-    /* راهنمای تماس */
-    .guide-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.4rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1.5rem;
-    }
-
-    .guide-tip {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      margin: 0.5rem 0 0.8rem;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-right: 4px solid var(--tg);
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .guide-tip b {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--tg);
-    }
-
-    .guide-list {
-      list-style: none;
-    }
-
-    .guide-list li {
-      display: flex;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      align-items: center;
-    }
-
-    .guide-list li:last-child {
-      border: 0;
-    }
-
-    .guide-list li i {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      background: #e0f2fe;
-      color: var(--tg);
-    }
-
-    .guide-list li a {
-      color: var(--tg);
-      font-weight: 800;
-    }
-
-    .install-box {
-      margin-top: 0.9rem;
-      padding: 13px 14px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      border: 1.5px dashed #7dd3fc;
-      background: #f0f9ff;
-      font-size: 0.85rem;
-    }
-
-    .install-box a {
-      padding: 9px 16px;
-      border-radius: 11px;
-      color: #ffffff;
-      font-weight: 800;
-      background: var(--tg);
-    }
-
-    .install-box a:hover {
-      background: var(--tg-dark);
-    }
-
-    .footer {
+    footer {
       text-align: center;
+      margin-top: 2rem;
       font-size: 0.85rem;
       color: var(--text-muted);
-    }
-
-    .footer .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 0.8rem;
-      padding: 9px 20px;
-      border-radius: 99px;
-      font-weight: 700;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-    }
-
-    /* مودال بزرگنمایی تصویر */
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 1rem;
-      cursor: zoom-out;
-    }
-
-    .modal.open {
-      display: flex;
-    }
-
-    .modal img {
-      max-width: 96%;
-      max-height: 92vh;
-      border-radius: 14px;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-    }
-
-    /* پیام کپی شدن (Toast) */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      opacity: 0;
-      z-index: 200;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 12px 22px;
-      border-radius: 99px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-      pointer-events: none;
-      transition: all 0.25s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
 
-<main class="container">
+  <div class="container">
 
-  <!-- هدر اصلی -->
-  <header class="header-banner">
-    <div class="badge-top">📢 سامانه ثبت‌نام غیرحضوری</div>
-    <h1>ثبت درخواست افزایش کالابرگ</h1>
-    <div class="fee-pill">💳 هزینه ثبت‌نام هر مورد: <span>۱۰۰ هزار تومان</span></div>
-  </header>
+    <!-- هدر اصلی -->
+    <header class="header-banner">
+      <div class="badge-top">
+        <span>🛒</span> کافی‌نت طلوع سبزوار
+      </div>
+      <h1>ثبت درخواست افزایش کالابرگ الکترونیکی</h1>
+      <div class="fee-pill">
+        هزینه خدمات: <span>۴۰,۰۰۰ تومان</span>
+      </div>
+    </header>
 
-  <!-- هشدار ارسال رسید -->
-  <div class="alert-warning" role="alert">
-    <span style="font-size: 1.4rem;">⚠️</span>
-    <div>
-      ارسال رسید واریز الزامی است. فقط به درخواست‌هایی پاسخ داده می‌شود که رسید واریز وجه را ارسال کرده باشند.
-    </div>
-  </div>
-
-  <!-- بخش پرداخت و شماره کارت -->
-  <section class="section-card">
-    <h2 class="section-title">💳 اطلاعات واریز وجه</h2>
-    
-    <div class="bank-card" id="copyCardBox" role="button" tabindex="0" aria-label="کپی شماره کارت بانک رسالت">
-      <div class="bank-header">
-        <span>🏦 بانک قرض‌الحسنه رسالت</span>
-        <div class="chip"></div>
+    <!-- اطلاعات کارت بانکی -->
+    <div class="section-card">
+      <div class="section-title">
+        💳 واریز هزینه خدمات (قرض‌الحسنه رسالت)
       </div>
       
-      <div class="card-number-box">
-        <span class="card-number" id="cardNumberDisplay">5041 7212 2806 9770</span>
-        <span class="copy-hint">🪪 جهت کپی شدن شماره کارت بر روی اعداد ضربه بزنید</span>
+      <div class="bank-card" onclick="copyCardNumber(this)">
+        <div class="bank-header">
+          <span>بانک قرض‌الحسنه رسالت</span>
+          <div class="chip"></div>
+        </div>
+        <div class="card-number-box">
+          <span class="card-number" id="cardNumber">5041 7210 4482 6021</span>
+          <span class="copy-hint">📋 برای کپی کردن کلیک کنید</span>
+        </div>
+        <div class="card-owner">
+          <span>به نام: سید محمدرضا طلوع مقدم سبزوار</span>
+          <span style="font-size: 0.82rem; opacity: 0.9;">کارت به کارت / پایا</span>
+        </div>
+      </div>
+
+      <div class="alert-warning">
+        <span>⚠️</span>
+        <div>
+          لطفاً پس از واریز مبلغ ۴۰,۰۰۰ تومان، تصویر رسید خود را به همراه اطلاعات خانوار از طریق پیام‌رسان‌ها برای ما ارسال کنید.
+        </div>
+      </div>
+    </div>
+
+    <!-- راهنمای ثبت خوداظهاری -->
+    <div class="section-card">
+      <div class="section-title">
+        📝 راهنمای ثبت خوداظهاری کالابرگ
+      </div>
+      <p class="form-desc">
+        برای ثبت درخواست افزایش اعتبار و خوداظهاری خانوار، می‌توانید اطلاعات خود را از یکی از روش‌های زیر به دست ما برسانید:
+      </p>
+      
+      <div class="methods-list">
+        <div class="method-item">ارسال عکس کارت ملی</div>
+        <div class="method-item">ارسال شماره سرپرست</div>
+        <div class="method-item">ارسال رسید واریزی</div>
+      </div>
+
+      <div class="form-preview-wrap">
+        <img src="https://raw.githubusercontent.com/cafenet55/cafenet55.github.io/refs/heads/main/form-sample.jpg" alt="نمونه فرم" onerror="this.style.display='none'" />
+        <a href="https://t.me/PayamGir55" target="_blank" class="btn-outline">
+          <span>📤 ارسال مدارک به پیام‌گیر تلگرام</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- جدول زمان‌بندی کد ملی -->
+    <div class="section-card">
+      <div class="section-title">
+        📅 جدول زمان‌بندی بر اساس رقم آخر کدملی
       </div>
       
-      <div class="card-owner">
-        <span>👤 به نام: سید محمدرضا طلوع مقدم سبزوار</span>
-        <span style="font-size: 0.8rem; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 99px;">کلیک برای کپی</span>
+      <div class="filter-box">
+        <label for="digitInput">جستجوی سریع رقم آخر:</label>
+        <input type="text" id="digitInput" maxlength="1" placeholder="مثلاً ۵" oninput="filterSchedule(this.value)" />
       </div>
+
+      <ul class="schedule-list" id="scheduleList">
+        <!-- اطلاعیه تمدید مهلت برای جاماندگان (اضافه شده) -->
+        <li class="schedule-item" data-digits="0,1,2,3,4,5,6,7,8,9" style="background: #f0fdf4; border-color: #86efac;">
+          <div style="width: 100%; font-size: 0.88rem; color: #166534; font-weight: 700; margin-bottom: 6px; line-height: 1.6;">
+            📢 سرپرستان خانوارهایی که به هر دلیلی در مهلت‌های تعیین‌شده موفق به ثبت خوداظهاری نشده‌اند، می‌توانند در روزهای زیر اقدام کنند:
+          </div>
+          <span class="day">🔹 دوشنبه ۲۵ آبان و سه‌شنبه ۲۶ آبان</span>
+          <span class="digits" style="background: #16a34a; color: #ffffff;">تمامی کد ملی‌ها</span>
+        </li>
+
+        <li class="schedule-item" data-digits="1">
+          <span class="day">شنبه</span>
+          <span class="digits">کدملی‌های ختم به ۱</span>
+        </li>
+        <li class="schedule-item" data-digits="2">
+          <span class="day">یکشنبه</span>
+          <span class="digits">کدملی‌های ختم به ۲</span>
+        </li>
+        <li class="schedule-item" data-digits="3">
+          <span class="day">دوشنبه</span>
+          <span class="digits">کدملی‌های ختم به ۳</span>
+        </li>
+        <li class="schedule-item" data-digits="4">
+          <span class="day">سه‌شنبه</span>
+          <span class="digits">کدملی‌های ختم به ۴</span>
+        </li>
+        <li class="schedule-item" data-digits="5">
+          <span class="day">چهارشنبه</span>
+          <span class="digits">کدملی‌های ختم به ۵</span>
+        </li>
+        <li class="schedule-item" data-digits="6">
+          <span class="day">پنج‌شنبه</span>
+          <span class="digits">کدملی‌های ختم به ۶</span>
+        </li>
+        <li class="schedule-item" data-digits="7">
+          <span class="day">جمعه</span>
+          <span class="digits">کدملی‌های ختم به ۷</span>
+        </li>
+        <li class="schedule-item" data-digits="8">
+          <span class="day">شنبه (هفته دوم)</span>
+          <span class="digits">کدملی‌های ختم به ۸</span>
+        </li>
+        <li class="schedule-item" data-digits="9">
+          <span class="day">یکشنبه (هفته دوم)</span>
+          <span class="digits">کدملی‌های ختم به ۹</span>
+        </li>
+        <li class="schedule-item" data-digits="0">
+          <span class="day">دوشنبه (هفته دوم)</span>
+          <span class="digits">کدملی‌های ختم به ۰</span>
+        </li>
+      </ul>
     </div>
 
-    <div class="alert-danger">
-      ❌ در صورت انصراف، هیچ هزینه‌ای بازگشت داده نخواهد شد ❌
-    </div>
-  </section>
-
-  <!-- فرم خوداظهاری -->
-  <section class="section-card">
-    <h2 class="section-title">📋 فرم خوداظهاری افزایش کالابرگ</h2>
-    <p class="form-desc">
-      متقاضیان محترم، لطفاً فرم خوداظهاری زیر را تکمیل و همراه با رسید واریز ارسال کنید. به یکی از سه روش زیر می‌توانید اطلاعات را بفرستید:
-    </p>
-
-    <div class="methods-list">
-      <div class="method-item">📝 نوشتن پاسخ‌ها به ترتیب روی کاغذ و ارسال عکس</div>
-      <div class="method-item">💬 تایپ پاسخ‌ها به‌صورت نوشتاری در چت</div>
-      <div class="method-item">✏️ ویرایش مستقیم روی تصویر فرم و ارسال آن</div>
-    </div>
-
-    <div class="form-preview-wrap">
-      <img src="https://cafenet55.github.io/images/kalabarg.png" alt="فرم درخواست افزایش کالابرگ" id="formImg" title="برای بزرگ‌نمایی کلیک کنید" />
-      <a href="https://cafenet55.github.io/images/kalabarg.png" target="_blank" download="kalabarg-form.png" class="btn-outline">
-        📥 مشاهده و دانلود تصویر فرم
-      </a>
-    </div>
-  </section>
-
-  <!-- زمان‌بندی مراجعه بر اساس کد ملی -->
-  <section class="section-card">
-    <h2 class="section-title">🗓️ زمان‌بندی ثبت تقاضای افزایش مبلغ کالابرگ</h2>
-    
-    <div class="filter-box">
-      <label for="nidDigit">🔍 رقم آخر کد ملی خود را وارد کنید تا روز نوبت شما مشخص شود:</label>
-      <input type="text" id="nidDigit" maxlength="1" inputmode="numeric" placeholder="۰-۹" />
-    </div>
-
-    <ul class="schedule-list" id="scheduleList">
-      <li class="schedule-item" data-digits="0,1">
-        <span class="day">🔹 چهارشنبه ۲۰ آبان</span>
-        <span class="digits">رقم آخر کد ملی: ۰ و ۱</span>
-      </li>
-      <li class="schedule-item" data-digits="0,1">
-        <span class="day">🔹 پنجشنبه ۲۱ آبان</span>
-        <span class="digits">رقم آخر کد ملی: ۰ و ۱</span>
-      </li>
-      <li class="schedule-item" data-digits="2,3,4">
-        <span class="day">🔹 جمعه ۲۲ آبان</span>
-        <span class="digits">رقم آخر کد ملی: ۲، ۳ و ۴</span>
-      </li>
-      <li class="schedule-item" data-digits="5,6,7">
-        <span class="day">🔹 شنبه ۲۳ آبان</span>
-        <span class="digits">رقم آخر کد ملی: ۵، ۶ و ۷</span>
-      </li>
-      <li class="schedule-item" data-digits="8,9">
-        <span class="day">🔹 یکشنبه ۲۴ آبان</span>
-        <span class="digits">رقم آخر کد ملی: ۸ و ۹</span>
-      </li>
-    </ul>
-  </section>
-
-  <!-- بخش ارتباط با ما و ارسال رسید واریز (پیام‌گیر طلوع) -->
-  <section class="contact-hero-box" id="contact">
-    <div class="contact-logo">
-      <img src="https://cafenet55.github.io/images/PayamGir55_Logo.jpg" alt="لوگو کافی‌نت طلوع" />
-    </div>
-    <div class="online-status"><b></b>آنلاین و آماده پاسخ‌دهی</div>
-    <h2>پیام‌گیر طلوع</h2>
-    <p class="contact-sub">
-      <span style="font-size: 1.2rem;">💡</span>
-      <span>برای ثبت‌نام و ارسال رسید واریز و فرم، یک پیام در تلگرام کافی است. معمولاً ظرف چند دقیقه در تلگرام پاسخ می‌دهیم.</span>
-    </p>
-
-    <a class="cta-tg" rel="nofollow" href="https://t.me/PayamGir55" target="_blank">
-      <span class="ico">
-        <svg width="26" height="26" viewBox="0 0 240 240"><path d="M180 65L156 175c-1.7 7.6-6.3 9.5-12.7 5.9l-35-25.8-16.9 16.3c-1.9 1.9-3.4 3.4-7 3.4l2.5-35.5 64.5-58.3c2.8-2.5-.6-3.9-4.3-1.4L71.5 128l-34-10.6c-7.4-2.3-7.5-7.4 1.5-11l132.6-51.1c6.2-2.3 11.6 1.5 8.4 9.7z" fill="#fff"/></svg>
-      </span>
-      <strong>پیام در تلگرام (ارسال رسید)</strong>
-      <svg class="arr" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-    </a>
-  </section>
-
-  <section class="messenger-grid">
-    <!-- کارت تلگرام -->
-    <article class="m-card tg">
-      <div class="m-top">
-        <div class="m-badge">
-          <svg width="30" height="30" viewBox="0 0 240 240"><circle cx="120" cy="120" r="120" fill="#229ED9"/><path d="M180 65L156 175c-1.7 7.6-6.3 9.5-12.7 5.9l-35-25.8-16.9 16.3c-1.9 1.9-3.4 3.4-7 3.4l2.5-35.5 64.5-58.3c2.8-2.5-.6-3.9-4.3-1.4L71.5 128l-34-10.6c-7.4-2.3-7.5-7.4 1.5-11l132.6-51.1c6.2-2.3 11.6 1.5 8.4 9.7z" fill="#fff"/></svg>
-        </div>
-        <div>
-          <div class="m-tag">⭐ پیشنهادی</div>
-          <h3>تلگرام</h3>
-        </div>
+    <!-- بخش ارتباط و پیام‌گیر طلوع -->
+    <div class="contact-hero-box">
+      <div class="contact-logo">
+        <img src="https://raw.githubusercontent.com/cafenet55/cafenet55.github.io/refs/heads/main/logo.jpg" alt="کافی‌نت طلوع" onerror="this.src='https://via.placeholder.com/78'" />
       </div>
-
-      <div class="m-row">
-        <span>آیدی</span>
-        <b>@PayamGir55</b>
-        <button class="copy-mini" data-copy="@PayamGir55" aria-label="کپی آیدی تلگرام">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        </button>
+      <div class="online-status">
+        <b></b> پشتیبانی آنلاین کافی‌نت طلوع
       </div>
-
-      <div class="m-row">
-        <span>شماره</span>
-        <b><a href="tel:+989394451455">09394451455</a></b>
-        <button class="copy-mini" data-copy="09394451455" aria-label="کپی شماره">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        </button>
-      </div>
-
-      <div class="m-row m-save">
-        <span class="m-pi">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
-        </span>
-        <div class="m-pt">
-          <small>ذخیره در مخاطبین گوشی</small>
-          <strong>پیامگیر طلوع</strong>
-        </div>
-        <a class="m-dl" href="https://cafenet55.github.io/images/Payamgir55.vcf" download>📱 ذخیره شماره</a>
-      </div>
-
-      <a class="m-btn" rel="nofollow" href="https://t.me/PayamGir55" target="_blank">ورود به تلگرام</a>
-    </article>
-
-    <!-- کارت ایتا -->
-    <article class="m-card ei">
-      <div class="m-top">
-        <div class="m-badge">
-          <img src="https://cafenet55.github.io/images/Eitaa_Logo.png" alt="ایتا" width="30" height="30" style="border-radius:7px;object-fit:contain" />
-        </div>
-        <div>
-          <div class="m-tag">🇮🇷 پیام‌رسان ایرانی</div>
-          <h3>ایتا</h3>
-        </div>
-      </div>
-
-      <div class="m-row">
-        <span>آیدی</span>
-        <b>@PayamGir55</b>
-        <button class="copy-mini" data-copy="@PayamGir55" aria-label="کپی آیدی ایتا">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        </button>
-      </div>
-
-      <div class="m-row">
-        <span>شماره</span>
-        <b><a href="tel:+989394451455">09394451455</a></b>
-        <button class="copy-mini" data-copy="09394451455" aria-label="کپی شماره">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        </button>
-      </div>
-
-      <div class="m-row m-save">
-        <span class="m-pi">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
-        </span>
-        <div class="m-pt">
-          <small>ذخیره در مخاطبین گوشی</small>
-          <strong>پیامگیر طلوع</strong>
-        </div>
-        <a class="m-dl" href="https://cafenet55.github.io/images/Payamgir55.vcf" download>📱 ذخیره شماره</a>
-      </div>
-
-      <a class="m-btn" rel="nofollow" href="https://eitaa.com/PayamGir55" target="_blank">ورود به ایتا</a>
-    </article>
-  </section>
-
-  <!-- راهنمای تماس -->
-  <section class="guide-box">
-    <h3 class="section-title" style="font-size: 1rem;">ℹ️ راهنمای تماس و ارسال مدارک</h3>
-    <div class="guide-tip">
-      <span style="font-size: 1.2rem;">💡</span>
-      <div><b>پیشنهاد ما</b>برای <strong>پاسخ سریع‌تر</strong> از تلگرام استفاده کنید؛ معمولاً ظرف چند دقیقه در تلگرام پاسخ می‌دهیم.</div>
-    </div>
-
-    <ul class="guide-list">
-      <li>
-        <i>🛡️</i>
-        <div>ثبت‌نام و تماس <strong>فقط</strong> از طریق تلگرام یا ایتا انجام می‌شود.</div>
-      </li>
-      <li>
-        <i>💬</i>
-        <div>آیدی هر دو پیام‌رسان یکی است: <strong>PayamGir55</strong></div>
-      </li>
-      <li>
-        <i>📞</i>
-        <div>شماره پیام‌رسان: <a href="tel:+989394451455">09394451455</a></div>
-      </li>
-    </ul>
-
-    <div class="install-box">
-      <div><strong>تلگرام یا ایتا نصب نیست؟</strong> از لینک روبه‌رو دانلود و نصب کنید.</div>
-      <a rel="nofollow" href="https://cafenet55.github.io/install.html" target="_blank">دانلود و نصب</a>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <p>پیام‌گیر کافی‌نت طلوع — خدمات ارتباطی سریع و مطمئن</p>
-    <a href="https://cafenet55.github.io/" class="back-btn">بازگشت به صفحه اصلی ←</a>
-  </footer>
-
-</main>
-
-<!-- مودال بزرگنمایی فرم -->
-<div class="modal" id="imgModal">
-  <img src="https://cafenet55.github.io/images/kalabarg.png" alt="بزرگنمایی فرم کالابرگ" />
-</div>
-
-<!-- پیام اعلان کپی -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-  (function () {
-    const toast = document.getElementById('toast');
-    let toastTimer;
-
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2200);
-    }
-
-    function copyText(text, label) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(label);
-        }).catch(() => fallbackCopy(text, label));
-      } else {
-        fallbackCopy(text, label);
-      }
-    }
-
-    function fallbackCopy(text, label) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(label);
-      } catch (e) {}
-      ta.remove();
-    }
-
-    // کپی شماره کارت بدون فاصله
-    const cardBox = document.getElementById('copyCardBox');
-    const rawCardNumber = '5041721228069770';
-    cardBox.addEventListener('click', () => {
-      copyText(rawCardNumber, '✅ شماره کارت 5041721228069770 کپی شد');
-    });
-    cardBox.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        copyText(rawCardNumber, '✅ شماره کارت 5041721228069770 کپی شد');
-      }
-    });
-
-    // دکمه‌های کپی آیدی و شماره تماس
-    document.querySelectorAll('.copy-mini').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = btn.dataset.copy;
-        copyText(val, '✅ ' + val + ' کپی شد');
-      });
-    });
-
-    // فیلتر هوشمند روز مراجعه بر اساس رقم آخر کد ملی
-    const nidInput = document.getElementById('nidDigit');
-    const scheduleItems = document.querySelectorAll('.schedule-item');
-    const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-
-    nidInput.addEventListener('input', function () {
-      let val = this.value.trim();
-      const pIdx = persianDigits.indexOf(val);
-      if (pIdx !== -1) val = String(pIdx);
-
-      scheduleItems.forEach((item) => {
-        item.classList.remove('highlight');
-        if (val !== '' && /^[0-9]$/.test(val)) {
-          const allowed = item.dataset.digits.split(',');
-          if (allowed.includes(val)) {
-            item.classList.add('highlight');
-          }
-        }
-      });
-    });
-
-    // بزرگنمایی تصویر فرم
-    const formImg = document.getElementById('formImg');
-    const imgModal = document.getElementById('imgModal');
-    formImg.addEventListener('click', () => imgModal.classList.add('open'));
-    imgModal.addEventListener('click', () => imgModal.classList.remove('open'));
-  })();
-</script>
-</body>
-</html>
+      <h2>ارسال م
