@@ -15,12 +15,14 @@
     --bg:#fbf8f3; --card:#fff; --text:#14213d; --muted:#5c6470; --line:#ece7dd;
     --amber:#e8a33d; --amber-deep:#b9741c;
     --sun1:#ffd9a0; --sun2:rgba(255,217,160,0);
+    --backdrop:rgba(15,21,36,.58);
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#0f1524; --card:#18213a; --text:#f3efe7; --muted:#a3abbd; --line:#26314f;
-      --amber:#f0b254; --amber-deep:#f0b254; 
+      --amber:#f0b254; --amber-deep:#f0b254;
       --sun1:rgba(240,178,84,.30); --sun2:rgba(240,178,84,0);
+      --backdrop:rgba(5,8,16,.72);
     }
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -30,6 +32,7 @@
     background:radial-gradient(120% 340px at 50% 0,var(--sun1),var(--sun2)) no-repeat,var(--bg);
     color:var(--text); min-height:100vh; line-height:1.7;
   }
+  body.modal-open{overflow:hidden}
   .page{max-width:480px;margin:0 auto;padding:2.5rem 1.1rem 3rem}
 
   /* Identity */
@@ -71,7 +74,7 @@
 
   .tile:hover,.row:hover{border-color:var(--amber)}
   .tile:active,.row:active{background:var(--line)}
-  a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 
   .c-blue{background:#e4effc;color:#1b67b0}
   .c-violet{background:#ece9fd;color:#5b4fcf}
@@ -88,10 +91,86 @@
     .c-lime{background:#2a3a1b;color:#a5d36b}
   }
 
+  /* Welcome Modal */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:1000;
+    display:grid;place-items:center;padding:1.25rem;
+    background:var(--backdrop);backdrop-filter:blur(5px);
+    opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;
+  }
+  .modal-backdrop.is-open{opacity:1;visibility:visible}
+  .modal-card{
+    position:relative;width:100%;max-width:400px;
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:1.6rem 1.25rem 1.35rem;text-align:center;
+    box-shadow:0 20px 45px rgba(0,0,0,.22);
+    transform:translateY(12px) scale(.98);transition:transform .22s ease;
+  }
+  .modal-backdrop.is-open .modal-card{transform:translateY(0) scale(1)}
+  .modal-close{
+    position:absolute;top:12px;left:12px;
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--line);background:var(--bg);color:var(--text);
+    display:grid;place-items:center;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease,transform .15s ease;
+  }
+  .modal-close:hover{border-color:var(--amber);background:var(--line)}
+  .modal-close:active{transform:scale(.94)}
+  .modal-badge{
+    display:inline-block;font-size:.75rem;font-weight:700;
+    color:var(--amber-deep);background:rgba(232,163,61,.14);
+    padding:3px 10px;border-radius:999px;margin-bottom:.5rem;
+  }
+  .modal-title{font-size:1.1rem;font-weight:800;margin-bottom:.3rem}
+  .modal-desc{font-size:.84rem;color:var(--muted);margin-bottom:1.15rem}
+  .modal-actions{display:flex;flex-direction:column;gap:10px}
+  .choice-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    width:100%;padding:13px 16px;border-radius:14px;
+    text-decoration:none;font-weight:700;font-size:.92rem;
+    transition:transform .14s ease,border-color .14s ease,background .14s ease;
+  }
+  .choice-btn.primary{
+    background:var(--amber);color:#14213d;border:1px solid var(--amber);
+  }
+  .choice-btn.primary:hover{filter:brightness(1.04);transform:translateY(-1px)}
+  .choice-btn.secondary{
+    background:var(--bg);color:var(--text);border:1px solid var(--line);
+  }
+  .choice-btn.secondary:hover{border-color:var(--amber);transform:translateY(-1px)}
+  .choice-btn span.arrow{font-size:1.05rem;line-height:1}
+
   footer{text-align:center;margin-top:2.25rem;font-size:.75rem;color:var(--muted)}
 </style>
 </head>
 <body>
+
+<div class="modal-backdrop is-open" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="closeModalBtn" aria-label="بستن پنجره">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="modal-badge">پیشنهاد ویژه</div>
+    <h2 class="modal-title" id="modalTitle" style="display:block;margin:0 0 .3rem;padding:0;font-size:1.1rem;color:var(--text);">
+      <span style="display:none"></span>
+      کدام خدمات را نیاز دارید؟
+    </h2>
+    <p class="modal-desc">یکی از گزینه‌های زیر را انتخاب کنید یا برای مشاهده صفحه اصلی ضربدر را بزنید.</p>
+    <div class="modal-actions">
+      <a class="choice-btn primary" href="https://cafenet55.github.io/khodro.html">
+        <span>ثبت‌نام کوییک سایپا</span>
+        <span class="arrow">←</span>
+      </a>
+      <a class="choice-btn secondary" href="https://cafenet55.github.io/vaslkalabarg.html">
+        <span>ثبت‌نام درخواست بررسی مجدد کالابرگ</span>
+        <span class="arrow">←</span>
+      </a>
+    </div>
+  </div>
+</div>
 
 <main class="page">
 
@@ -164,5 +243,38 @@
 
   <footer>کافی نت طلوع سبزوار © 2026</footer>
 </main>
+
+<script>
+  (function () {
+    const modal = document.getElementById('welcomeModal');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    function openModal() {
+      modal.classList.add('is-open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+      document.body.classList.remove('modal-open');
+    }
+
+    openModal();
+
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+  })();
+</script>
 </body>
 </html>
