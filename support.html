@@ -1,148 +1,264 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>حمایت از کافی‌نت طلوع سبزوار</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#eef3f1; --ink:#0f2b28; --muted:#58706c; --line:#cfdcd8;
-    --green:#0f5c52; --green-d:#0a3a35; --on-green:#eafaf4; --surface:#fff;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0a1412; --ink:#e6f4ef; --muted:#93aaa5; --line:#1f3430;
-      --green:#2fb59f; --green-d:#0b2e2b; --on-green:#04201b; --surface:#12201d;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>حمایت از کافی‌نت طلوع سبزوار</title>
+  <!-- بارگذاری فونت وزیرمتن برای تایپوگرافی خوانا و مدرن فارسی -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- بارگذاری Tailwind CSS طبق اصول طراحی یکپارچه -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#0f5c52',
+            emeraldDark: '#093b35',
+            mintSoft: '#eaf6f3',
+            warmSand: '#faf7f2',
+            amberWarm: '#d97706',
+          },
+          boxShadow: {
+            soft: '0 18px 40px -22px rgba(15, 92, 82, 0.22)',
+            cta: '0 14px 28px -10px rgba(15, 92, 82, 0.42)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* تنظیمات پایه و حس لطیف بصری در پس‌زمینه روشن */
+    html {
+      -webkit-tap-highlight-color: transparent;
     }
-  }
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-tap-highlight-color:transparent}
-  body{
-    font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--ink);
-    line-height:1.8;min-height:100vh;
-    padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
-  }
-  .wrap{max-width:420px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
 
-  .top{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:700;margin-bottom:2.25rem}
-  .top a{color:var(--muted);text-decoration:none}
-  .top a:hover{color:var(--ink)}
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: #f6f9f8;
+      background-image:
+        radial-gradient(circle at 88% 8%, rgba(15, 92, 82, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 12% 75%, rgba(217, 119, 6, 0.07) 0%, transparent 45%),
+        linear-gradient(180deg, #f8fbfa 0%, #eff5f3 100%);
+      color: #102a27;
+      min-height: 100vh;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
 
-  h1{font-size:clamp(2rem,9.5vw,2.6rem);font-weight:800;line-height:1.3;letter-spacing:-.01em}
-  .sub{color:var(--muted);font-size:.95rem;margin:.6rem 0 2rem;max-width:32ch}
+    /* انیمیشن ملایم برای نمادهای حمایت و درخشش */
+    @keyframes gentlePulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.07);
+      }
+    }
 
-  /* Bank card */
-  .card{
-    position:relative;display:flex;flex-direction:column;justify-content:space-between;
-    width:100%;aspect-ratio:1.586;padding:6%;border:0;font:inherit;text-align:right;cursor:pointer;
-    color:#eafaf4;border-radius:22px;overflow:hidden;
-    background:linear-gradient(135deg,#17705f,#0a3a35 72%);
-    box-shadow:0 22px 38px -24px rgba(6,40,36,.8);
-  }
-  .card::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:repeating-radial-gradient(circle at 100% 0,rgba(255,255,255,.07) 0 1px,transparent 1px 15px);
-  }
-  .card > *{position:relative}
-  .row{display:flex;justify-content:space-between;align-items:center}
-  .kind{font-size:.78rem;font-weight:700;opacity:.85}
-  .chip{width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,#f3dc9f,#c99d44)}
-  .num{
-    display:flex;justify-content:space-between;direction:ltr;
-    padding:.55rem .8rem;border-radius:12px;
-    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);
-  }
-  .num span{font-size:clamp(1rem,5.6vw,1.35rem);font-weight:800;letter-spacing:.05em;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.25)}
-  .owner{font-size:.88rem;font-weight:700}
-  .owner small{display:block;font-size:.68rem;font-weight:400;opacity:.7}
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
 
-  /* Actions */
-  .actions{display:flex;flex-direction:column;gap:12px;margin-top:1.5rem}
-  .btn{
-    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
-    font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;
-    border-radius:16px;padding:13px 16px;border:1.5px solid transparent;
-  }
-  .btn svg{width:20px;height:20px}
-  .copy{background:var(--green);color:var(--on-green)}
-  .copy .ok{display:none}
-  .copy.done .ic{display:none}
-  .copy.done .ok{display:block}
-  .pay{background:var(--surface);color:var(--ink);border-color:var(--line);justify-content:space-between}
-  .pay span{text-align:right;line-height:1.5}
-  .pay small{display:block;font-size:.72rem;font-weight:400;color:var(--muted)}
-  .pay:hover{border-color:var(--green)}
-  .btn:active{transform:scale(.985)}
+    .animate-gentle-pulse {
+      animation: gentlePulse 2.8s ease-in-out infinite;
+    }
 
-  footer{text-align:center;margin-top:2.25rem;font-size:.85rem;color:var(--muted)}
-  a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-</style>
+    .animate-float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-gentle-pulse,
+      .animate-float-slow {
+        animation: none;
+      }
+    }
+  </style>
 </head>
-<body>
-<main class="wrap">
+<body class="antialiased selection:bg-emeraldDeep selection:text-white">
+  <!-- ظرف اصلی صفحه با چیدمان واکنش‌گرا و فضای تنفسی استاندارد -->
+  <div class="w-full max-w-xl mx-auto px-4 sm:px-6 pt-5 pb-12 flex flex-col min-h-screen justify-between">
 
-  <nav class="top">
-    <span>حمایت از کافی‌نت طلوع</span>
-    <a href="/">صفحه اصلی ›</a>
-  </nav>
+    <!-- نوار ناوبری بالا -->
+    <header class="w-full">
+      <nav aria-label="ناوبری صفحه حمایت" class="flex items-center justify-between gap-3 py-2.5 px-4 rounded-2xl bg-white/85 backdrop-blur-sm border border-emeraldDeep/10 shadow-sm">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- نشان کوچک قلب و حمایت در نوار بالا -->
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-mintSoft text-emeraldDeep shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </span>
+          <span class="text-sm sm:text-base font-bold text-emeraldDark truncate">
+            حمایت از کافی‌نت طلوع
+          </span>
+        </div>
 
-  <h1>طلوع هنوز ادامه دارد</h1>
-  <p class="sub">کافی‌نت طلوع سبزوار با حمایت شما روشن می‌ماند. هر مبلغی کمک می‌کند.</p>
+        <a href="/" class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-emeraldDeep hover:text-emeraldDark px-3 py-1.5 rounded-xl hover:bg-mintSoft transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep focus-visible:ring-offset-2 shrink-0">
+          <span>صفحه اصلی ›</span>
+        </a>
+      </nav>
+    </header>
 
-  <button class="card" type="button" id="card" aria-label="کپی شماره کارت ۵۰۴۱۷۲۱۲۲۸۰۶۹۷۷۰">
-    <span class="row">
-      <span class="kind">کارت به کارت</span>
-      <span class="chip" aria-hidden="true"></span>
-    </span>
-    <span class="num" aria-hidden="true"><span>5041</span><span>7212</span><span>2806</span><span>9770</span></span>
-    <span class="owner"><small>به نام</small>سید محمدرضا طلوع مقدم سبزوار</span>
-  </button>
+    <!-- محتوای اصلی صفحه حمایت -->
+    <main class="w-full my-7 sm:my-10 space-y-6">
 
-  <div class="actions">
-    <button class="btn copy" type="button" id="copy">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ic"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></g><path class="ok" d="M5 13l4 4L19 7"/></svg>
-      <span id="lbl" aria-live="polite">کپی شماره کارت</span>
-    </button>
-    <a class="btn pay" rel="nofollow noopener" target="_blank" href="https://daramet.com/cafenet55">
-      <span>پرداخت آنلاین<small>از طریق درگاه دارمت</small></span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-    </a>
+      <!-- کارت اصلی معرفی و دعوت به حمایت -->
+      <section aria-labelledby="hero-heading" class="relative overflow-hidden rounded-3xl bg-white border border-emeraldDeep/12 shadow-soft p-6 sm:p-8">
+
+        <!-- المان‌های تزئینی جشن و درخشش در گوشه‌ها -->
+        <div class="pointer-events-none absolute -top-8 -left-8 w-28 h-28 rounded-full bg-amber-400/10 blur-xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-emeraldDeep/10 blur-xl" aria-hidden="true"></div>
+
+        <!-- نوار نمادهای حمایت، هدیه و درخشش -->
+        <div class="relative flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mintSoft border border-emeraldDeep/15 text-emeraldDeep text-xs sm:text-sm font-bold">
+            <span class="animate-gentle-pulse inline-flex text-rose-600" aria-hidden="true">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </span>
+            <span>همراهی گرم و صمیمی</span>
+          </div>
+
+          <!-- خوشه نمادهای هدیه، ستاره و جرقه همراهی -->
+          <div class="flex items-center gap-1.5 text-amberWarm" aria-hidden="true">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-50 border border-amber-200/80 animate-float-slow">
+              <!-- نماد هدیه (Gift) -->
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="8" width="18" height="4" rx="1"/>
+                <path d="M12 8v13"/>
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+              </svg>
+            </span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emeraldDeep">
+              <!-- نماد ستاره و درخشش (Spark / Star) -->
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 4.6L18.5 9l-3.7 3.3L16 17.5 12 14.8 8 17.5l1.2-5.2L5.5 9l4.6-1.4L12 3z"/>
+              </svg>
+            </span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-50 border border-amber-200/80">
+              <!-- نماد فنجان گرم و صمیمیت -->
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/>
+                <path d="M6 2v2"/>
+                <path d="M10 2v2"/>
+                <path d="M14 2v2"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- تیتر اصلی گرم و الهام‌بخش -->
+        <h1 id="hero-heading" class="text-2xl sm:text-4xl font-extrabold text-emeraldDark leading-snug tracking-tight">
+          طلوع هنوز ادامه دارد؛ با مهر و همراهی شما
+        </h1>
+
+        <!-- توضیح تکمیلی و تشویقی برای حمایت از خدمات محلی کافی‌نت -->
+        <div class="mt-4 space-y-3.5 text-sm sm:text-base text-slate-700 leading-8">
+          <p>
+            <strong class="font-bold text-emeraldDeep">کافی‌نت طلوع سبزوار</strong> سال‌هاست تلاش می‌کند پلی ساده، مطمئن و در دسترس برای انجام امور روزمره دیجیتال همشهریان باشد؛ از ثبت‌نام‌های اینترنتی و سامانه‌های اداری گرفته تا چاپ، اسکن و راهنمایی صبورانه برای کسانی که در دنیای دیجیتال نیاز به همراهی دارند.
+          </p>
+          <p>
+            حفظ کیفیت تجهیزات، به‌روز نگه‌داشتن خدمات و پاسخ‌گویی به نیازهای محله در شرایط امروز نیازمند همدلی و دلگرمی است. هر حمایت شما — هرچند کوچک — مثل جرقه امید و انگیزه‌ای تازه است و به ما کمک می‌کند مسیر انجام کارها را برای همه هموارتر نگه داریم.
+          </p>
+          <p>
+            حمایت و همراهی شما مستقیماً به ما انگیزه و توان می‌دهد تا <strong>مطالب باکیفیت‌تری تولید کنیم</strong>، <strong>اطلاع‌رسانی را بیشتر و گسترده‌تر کنیم</strong>، <strong>فعالیت‌هایمان را افزایش داده و گسترش دهیم</strong>، همواره <strong>به‌روز بمانیم</strong> و <strong>سرعت اطلاع‌رسانی را افزایش دهیم</strong> تا خبرها و راهنمایی‌های مفید سریع‌تر و دقیق‌تر به دست شما برسد.
+          </p>
+        </div>
+
+        <!-- نشانه های گرم حمایت، هدیه و همراهی -->
+        <div class="mt-6 pt-5 border-t border-slate-200/80 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emeraldDark border border-emerald-200/70 font-semibold">
+            <span aria-hidden="true">💚</span>
+            <span>تولید محتوای باکیفیت‌تر</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200/70 font-semibold">
+            <span aria-hidden="true">🎁</span>
+            <span>گسترش فعالیت‌ها و همراهی</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50 text-teal-900 border border-teal-200/70 font-semibold">
+            <span aria-hidden="true">🤲</span>
+            <span>اطلاع‌رسانی بیشتر و به‌روز</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 text-sky-900 border border-sky-200/70 font-semibold">
+            <span aria-hidden="true">✨</span>
+            <span>سرعت بالاتر در انتشار خبر</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 text-rose-900 border border-rose-200/70 font-semibold">
+            <span aria-hidden="true">🚀</span>
+            <span>توسعه مستمر مسیر</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- بخش اقدام به حمایت آنلاین از طریق درگاه دارمت -->
+      <section aria-label="پرداخت آنلاین حمایت" class="rounded-3xl bg-white border border-emeraldDeep/12 shadow-soft p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2 mb-3.5 text-xs sm:text-sm text-slate-600">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-emeraldDark">
+            <span class="text-amberWarm" aria-hidden="true">✦</span>
+            <span>ارسال هدیه و حمایت دلخواه شما</span>
+          </span>
+          <span class="text-slate-500">امن و سریع</span>
+        </div>
+
+        <a
+          href="https://daramet.com/cafenet55"
+          target="_blank"
+          rel="nofollow noopener noreferrer"
+          class="group flex items-center justify-between gap-4 w-full rounded-2xl bg-emeraldDeep hover:bg-emeraldDark text-white px-5 py-4 shadow-cta transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-emeraldDeep/40 focus-visible:ring-offset-2"
+        >
+          <span class="flex items-center gap-3.5 min-w-0">
+            <span class="flex items-center justify-center w-11 h-11 rounded-xl bg-white/15 text-amber-200 group-hover:scale-105 transition-transform shrink-0" aria-hidden="true">
+              <!-- نماد قلب و هدیه در دکمه پرداخت -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </span>
+            <span class="text-right min-w-0">
+              <span class="block text-base sm:text-lg font-extrabold leading-snug">
+                پرداخت آنلاین
+              </span>
+              <span class="block text-xs sm:text-sm text-emerald-100/90 font-normal mt-0.5">
+                از طریق درگاه دارمت
+              </span>
+            </span>
+          </span>
+
+          <!-- فلش حرکت به سمت درگاه پرداخت -->
+          <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-white/10 group-hover:bg-white/20 group-hover:-translate-x-1 transition-all shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5"/>
+              <path d="M11 6l-6 6 6 6"/>
+            </svg>
+          </span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- فوتر پایانی گرم و صمیمی -->
+    <footer class="w-full text-center pt-2">
+      <p class="inline-flex items-center justify-center gap-2 text-sm sm:text-base font-medium text-slate-600">
+        <span class="text-rose-500" aria-hidden="true">♥</span>
+        <span>سپاس از همراهی شما</span>
+        <span class="text-amberWarm" aria-hidden="true">✦</span>
+      </p>
+    </footer>
+
   </div>
-
-  <footer>سپاس از همراهی شما</footer>
-</main>
-
-<script>
-(function(){
-  var C="5041721228069770",
-      b=document.getElementById("copy"),
-      c=document.getElementById("card"),
-      l=document.getElementById("lbl"),
-      o=l.textContent,t;
-  function ok(){
-    l.textContent="کپی شد";b.classList.add("done");
-    clearTimeout(t);
-    t=setTimeout(function(){l.textContent=o;b.classList.remove("done")},2000);
-  }
-  function fb(){
-    var a=document.createElement("textarea");
-    a.value=C;a.style.cssText="position:fixed;left:-9999px";
-    document.body.appendChild(a);a.select();
-    try{document.execCommand("copy");ok()}catch(e){}
-    document.body.removeChild(a);
-  }
-  function cp(){
-    if(navigator.clipboard&&navigator.clipboard.writeText)
-      navigator.clipboard.writeText(C).then(ok).catch(fb);
-    else fb();
-  }
-  b.addEventListener("click",cp);
-  c.addEventListener("click",cp);
-})();
-</script>
 </body>
 </html>
