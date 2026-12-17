@@ -85,12 +85,25 @@
   }
   .steps b{color:var(--text)}
 
-
+  /* Section headers & download box */
   .sub{font-size:.95rem;font-weight:800;margin:1.2rem 0 .6rem}
   .sub:first-of-type{margin-top:0}
+  .dl-box{
+    margin-top:1.3rem;padding:1.1rem;border-radius:18px;
+    background:var(--soft);border:1px solid var(--line);
+  }
+  .dl-head{display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:800;color:var(--text);margin-bottom:.65rem}
+  .dl-head i{
+    width:26px;height:26px;border-radius:8px;
+    background:var(--a);color:#fff;display:grid;place-items:center;flex-shrink:0;
+  }
+  .dl-head i svg{width:15px;height:15px}
+  .dl-box .sub:first-of-type{margin-top:.25rem}
+  .dl-box .dl{background:var(--card);border-color:var(--line)}
+  .dl-box .dl:hover{border-color:var(--a)}
   .note{
     margin:0 0 .8rem;padding:.7rem .9rem;border-radius:12px;
-    background:var(--soft);border-right:3px solid var(--sun);
+    background:var(--card);border-right:3px solid var(--sun);
     font-size:.82rem;color:var(--muted);
   }
   .tag{
@@ -115,11 +128,9 @@
   .help{
     margin-top:16px;padding:1.3rem 1.4rem;border-radius:24px;
     background:var(--text);color:var(--bg);
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;
   }
-  .help p{flex:1 1 280px;font-size:.9rem;opacity:.9}
-  .help strong{color:#ffc46b}
-  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
   .pill{
     display:inline-flex;align-items:center;gap:8px;
     padding:9px 16px;border-radius:999px;font-weight:700;font-size:.85rem;text-decoration:none;
@@ -168,6 +179,7 @@
       <p class="desc">سریع، امن و بدون محدودیت؛ گروه، کانال و تماس صوتی/تصویری در یک اپلیکیشن سبک.</p>
       <div class="links">
         <a class="dl" href="https://telegram.org/dl/android" target="_blank" rel="noopener"><svg class="i"><use href="#play"/></svg>گوگل‌پلی (اندروید)<svg class="go"><use href="#go"/></svg></a>
+        <a class="dl" href="https://telegram.org/dl/android/apk" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>نسخه اندروید از وب‌سایت (فیلتر است با فیلتر،شکن باز شود)<svg class="go"><use href="#go"/></svg></a>
         <a class="dl" href="https://telegram.org/dl/ios" target="_blank" rel="noopener"><svg class="i"><use href="#apple"/></svg>اپ‌استور (آیفون)<svg class="go"><use href="#go"/></svg></a>
         <a class="dl" href="https://desktop.telegram.org" target="_blank" rel="noopener"><svg class="i"><use href="#win"/></svg>ویندوز / مک<svg class="go"><use href="#go"/></svg></a>
         <a class="dl" href="https://web.telegram.org" target="_blank" rel="noopener"><svg class="i"><use href="#globe"/></svg>نسخه وب<svg class="go"><use href="#go"/></svg></a>
@@ -227,41 +239,44 @@
       </div>
       <p class="desc">اگر فایلت روی کاغذ است یا فقط عکس داری، با کم‌اسکنر (CamScanner) تصویر تمیز و خروجی PDF بگیر و برای ما بفرست. کیفیت پرینت از عکس معمولی گوشی بسیار بهتر خواهد بود.</p>
       <ol class="steps">
-        <li><span>نرم‌افزار کم‌اسکنر را از لینک‌های پایین نصب کن.</span></li>
+        <li><span>نرم‌افزار کم‌اسکنر را از بخش دانلود پایین نصب کن.</span></li>
         <li><span>هنگام تصویربرداری، حالت فیلتر را روی <b>مجیک کالر (Magic Color)</b> بگذار تا تصویر شفاف و بدون سایه و لکه شود.</span></li>
         <li><span>پس از اسکن، <b>خروجی را به‌صورت PDF</b> ذخیره یا اشتراک‌گذاری کن.</span></li>
         <li><span>فایل PDF را از طریق یکی از پیام‌رسان‌ها برای ما بفرست.</span></li>
       </ol>
+
       <h3 class="sub">🎬 آموزش کم‌اسکنر</h3>
       <div class="links">
-        <a class="dl" href="https://www.picofile.com/f/he001I3zVT/CamScanner-Video.mp4" target="_blank" rel="noopener"><svg class="i"><use href="#vid"/></svg>دانلود از پیکوفایل<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://uplod.ir/nq5bg8a9elsd/CamScanner_Video.mp4.htm" target="_blank" rel="noopener"><svg class="i"><use href="#vid"/></svg>دانلود از آپلود دات آی آر<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://drive.proton.me/urls/G65CV7G530#KTWUtcTEAkyS" target="_blank" rel="noopener"><svg class="i"><use href="#vid"/></svg>دانلود از پروتون درایو<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://t.me/CafeNet55/19811" target="_blank" rel="noopener"><svg class="i"><use href="#vid"/></svg>دانلود از تلگرام<svg class="go"><use href="#go"/></svg></a>
+        <a class="dl" href="https://drive.proton.me/urls/G65CV7G530#KTWUtcTEAkyS" target="_blank" rel="noopener"><svg class="i"><use href="#vid"/></svg>پروتون درایو<svg class="go"><use href="#go"/></svg></a>
+        <a class="dl" href="https://t.me/CafeNet55/19811" target="_blank" rel="noopener"><svg class="i"><use href="#vid"/></svg>تلگرام<svg class="go"><use href="#go"/></svg></a>
       </div>
 
-      <h3 class="sub">دانلود کم‌اسکنر</h3>
-      <p class="note">⚠️ ممکن است سایت لایت فیلتر باشد. نسخه‌های مود شده (پولی) در سایت لایت و فارسروید موجود است. نسخه پیشنهادی ما سایت لایت است.</p>
+      <div class="dl-box">
+        <div class="dl-head">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg></i>
+          <span>بخش دانلود کم‌اسکنر</span>
+        </div>
+        <p class="note">⚠️ ممکن است سایت لایت فیلتر باشد. نسخه‌های مود شده (پولی) در سایت لایت و فارسروید موجود است. نسخه پیشنهادی ما سایت لایت است.</p>
 
-      <h3 class="sub">نسخه اندروید</h3>
-      <div class="links">
-        <a class="dl" href="https://liteapks.com/camscanner.html" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>سایت لایت <span class="tag">پیشنهادی</span> <span class="tag alt">نسخه مود</span><svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://www.farsroid.com/camscanner-android" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>فارسروید <span class="tag alt">نسخه مود</span><svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://myket.ir/app/com.intsig.camscanner" target="_blank" rel="noopener"><svg class="i"><use href="#myket"/></svg>مایکت<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://cafebazaar.ir/app/com.intsig.camscanner" target="_blank" rel="noopener"><svg class="i"><use href="#bazaar"/></svg>کافه‌بازار<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://play.google.com/store/apps/details?id=com.intsig.camscanner" target="_blank" rel="noopener"><svg class="i"><use href="#play"/></svg>گوگل‌پلی<svg class="go"><use href="#go"/></svg></a>
-      </div>
+        <h3 class="sub">نسخه اندروید</h3>
+        <div class="links">
+          <a class="dl" href="https://liteapks.com/camscanner.html" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>سایت لایت <span class="tag">پیشنهادی</span> <span class="tag alt">نسخه مود</span><svg class="go"><use href="#go"/></svg></a>
+          <a class="dl" href="https://www.farsroid.com/camscanner-android" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>فارسروید <span class="tag alt">نسخه مود</span><svg class="go"><use href="#go"/></svg></a>
+          <a class="dl" href="https://myket.ir/app/com.intsig.camscanner" target="_blank" rel="noopener"><svg class="i"><use href="#myket"/></svg>مایکت<svg class="go"><use href="#go"/></svg></a>
+          <a class="dl" href="https://cafebazaar.ir/app/com.intsig.camscanner" target="_blank" rel="noopener"><svg class="i"><use href="#bazaar"/></svg>کافه‌بازار<svg class="go"><use href="#go"/></svg></a>
+          <a class="dl" href="https://play.google.com/store/apps/details?id=com.intsig.camscanner" target="_blank" rel="noopener"><svg class="i"><use href="#play"/></svg>گوگل‌پلی<svg class="go"><use href="#go"/></svg></a>
+        </div>
 
-      <h3 class="sub">نسخه آیفون</h3>
-      <div class="links">
-        <a class="dl" href="https://apps.apple.com/us/app/camscanner-pdf-scanner-app/id388627783" target="_blank" rel="noopener"><svg class="i"><use href="#apple"/></svg>اپ‌استور<svg class="go"><use href="#go"/></svg></a>
+        <h3 class="sub">نسخه آیفون</h3>
+        <div class="links">
+          <a class="dl" href="https://apps.apple.com/us/app/camscanner-pdf-scanner-app/id388627783" target="_blank" rel="noopener"><svg class="i"><use href="#apple"/></svg>اپ‌استور<svg class="go"><use href="#go"/></svg></a>
+        </div>
       </div>
     </section>
 
   </div>
 
   <section class="help">
-    <p><strong>کافی‌نت طلوع</strong> در تلگرام و ایتا پاسخگوی شماست؛ اما پاسخ‌گویی در تلگرام همیشه سریع‌تر انجام می‌شود.</p>
     <div class="btns">
       <a class="pill main" href="https://cafenet55.github.io/contact.html" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H8l-5 4V6a1 1 0 011-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>تماس با ما</a>
