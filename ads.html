@@ -82,23 +82,45 @@ h2::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--
 .special .big small{font-family:'Vazirmatn',sans-serif;font-size:.85rem;margin-right:6px}
 
 /* CONTACT */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact{display:grid;grid-template-columns:1fr;gap:12px}
 .btn{
   display:flex;align-items:center;gap:12px;padding:16px;border-radius:var(--r);color:#fff;
-  transition:transform .15s, filter .15s;position:relative;
+  transition:transform .15s, filter .15s, box-shadow .2s;position:relative;overflow:hidden;
 }
 .btn:hover{transform:translateY(-3px);filter:brightness(1.07)}
 .btn:active{transform:none}
-.btn .ic{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
-.btn .ic svg,.btn .ic img{width:22px;height:22px}
-.btn b{display:block;font-size:.9rem}
-.btn span.s{font-size:.7rem;opacity:.85;direction:ltr;display:block;text-align:right}
-.b-tg{grid-column:1/-1;background:linear-gradient(120deg,#1b8fc4,#35c0f0);padding:20px 18px;box-shadow:0 10px 30px rgba(39,169,225,.4)}
-.b-tg b{font-size:1.05rem}
-.b-tg .badge{position:absolute;left:14px;top:14px;background:#fff;color:#0c6c95;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:20px}
-.b-eitaa{background:linear-gradient(120deg,#d9531a,#f78a3d)}
-.b-tel{background:linear-gradient(120deg,#1e6a5a,#34a58b)}
-.hint{grid-column:1/-1;font-size:.8rem;color:rgba(255,255,255,.65);text-align:center;margin-top:2px}
+
+/* دکمه بزرگ و شیک تماس جهت تبلیغات با نمادهای تلگرام */
+.b-ad-contact{
+  grid-column:1/-1;
+  background:linear-gradient(125deg,#1275ad 0%,#26a5e4 52%,#42c3ff 100%);
+  padding:28px 24px;
+  gap:18px;
+  border-radius:24px;
+  border:1.5px solid rgba(255,255,255,.35);
+  box-shadow:0 16px 38px rgba(38,165,228,.45), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.b-ad-contact::before{
+  content:'';position:absolute;inset:-40% auto auto -18%;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);
+  pointer-events:none;
+}
+.b-ad-contact .ic-stack{
+  position:relative;width:62px;height:62px;border-radius:20px;
+  background:rgba(255,255,255,.22);backdrop-filter:blur(6px);
+  display:grid;place-items:center;flex:none;
+  box-shadow:0 8px 18px rgba(9,56,84,.25);
+}
+.b-ad-contact .ic-stack svg{width:34px;height:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.15))}
+.b-ad-contact .txt{flex:1;min-width:0;position:relative;z-index:1}
+.b-ad-contact b{display:block;font-size:1.3rem;font-weight:700;letter-spacing:-.2px}
+.b-ad-contact span.s{display:block;font-size:.86rem;opacity:.95;margin-top:4px}
+.b-ad-contact .arrow{
+  width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.22);
+  display:grid;place-items:center;flex:none;transition:transform .2s;
+}
+.b-ad-contact:hover .arrow{transform:translateX(-4px)}
+.b-ad-contact .arrow svg{width:20px;height:20px}
 
 /* RULES */
 .rules{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 16px;color:rgba(255,255,255,.88)}
@@ -127,31 +149,81 @@ h2::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--
 .chan .go{width:18px;height:18px;color:var(--muted);flex:none}
 
 /* PAYMENT */
+.pay-wrap{
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid var(--line);border-radius:26px;padding:16px;
+  box-shadow:0 24px 55px rgba(0,0,0,.32);
+}
 .bankcard{
-  width:100%;border:0;text-align:right;font:inherit;cursor:pointer;color:#fff;
-  aspect-ratio:1.75/1;max-height:240px;border-radius:24px;padding:22px 24px;position:relative;overflow:hidden;
+  width:100%;border:1px solid rgba(255,255,255,.24);text-align:right;font:inherit;cursor:pointer;color:#fff;
+  aspect-ratio:1.78/1;max-height:252px;border-radius:24px;padding:24px 26px;position:relative;overflow:hidden;
   display:flex;flex-direction:column;justify-content:space-between;
-  background:linear-gradient(135deg,#6b3fa0 0%,#3b2a8c 55%,#1f6fb5 100%);
-  box-shadow:0 20px 40px rgba(20,10,60,.45);transition:transform .2s;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(255,214,102,.28), transparent 40%),
+    radial-gradient(circle at 92% 88%, rgba(53,192,240,.34), transparent 46%),
+    linear-gradient(132deg,#163842 0%,#1d4b58 48%,#2b2768 100%);
+  box-shadow:0 22px 44px rgba(6,19,24,.55), inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .22s ease, box-shadow .22s ease;
 }
-.bankcard:hover{transform:rotate(-.6deg) translateY(-3px)}
-.bankcard::before,.bankcard::after{content:'';position:absolute;border-radius:50%;border:30px solid rgba(255,255,255,.07)}
-.bankcard::before{width:260px;height:260px;left:-90px;top:-110px}
-.bankcard::after{width:200px;height:200px;right:-70px;bottom:-110px}
+.bankcard:hover{
+  transform:translateY(-4px);
+  box-shadow:0 28px 56px rgba(6,19,24,.65), inset 0 1px 0 rgba(255,255,255,.38);
+}
+.bankcard::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.08) 48%,transparent 70%);
+}
 .bc-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
-.chip{width:42px;height:32px;border-radius:7px;background:linear-gradient(135deg,#ffd96a,#d9a21a)}
-.copy{font-size:.72rem;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:20px}
-.bc-num{direction:ltr;font-family:'Lalezar','Vazirmatn',sans-serif;font-size:clamp(1.35rem,6.5vw,1.9rem);letter-spacing:2px;display:flex;gap:12px;justify-content:center;position:relative;z-index:1}
-.bc-name{font-size:.88rem;font-weight:600;position:relative;z-index:1}
-.sheba{
-  margin-top:12px;width:100%;border:0;font:inherit;text-align:right;cursor:pointer;
-  background:var(--paper);border-radius:18px;padding:14px 18px;transition:transform .15s;
+.bc-brand{display:flex;align-items:center;gap:12px}
+.chip{
+  width:46px;height:34px;border-radius:9px;position:relative;
+  background:linear-gradient(135deg,#ffe28a 0%,#d9a21a 55%,#9f7009 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 3px 8px rgba(0,0,0,.25);
 }
-.sheba:hover{transform:translateY(-2px)}
-.sheba .l{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--muted);font-weight:600}
-.sheba .l i{font-style:normal;color:var(--ink2);background:var(--paper2);padding:3px 12px;border-radius:20px}
-.sheba .n{direction:ltr;text-align:right;font-weight:700;font-size:.9rem;letter-spacing:1px;margin:8px 0 2px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sheba .o{font-size:.76rem;color:var(--muted)}
+.chip::before{
+  content:'';position:absolute;inset:8px 0;
+  border-top:1px solid rgba(55,35,0,.35);border-bottom:1px solid rgba(55,35,0,.35);
+}
+.chip::after{
+  content:'';position:absolute;inset:0 15px;
+  border-left:1px solid rgba(55,35,0,.35);border-right:1px solid rgba(55,35,0,.35);
+}
+.bc-label{font-size:.76rem;color:rgba(255,255,255,.78);font-weight:500}
+.copy{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.74rem;font-weight:600;color:#2a1d00;
+  background:var(--saffron);padding:6px 13px;border-radius:999px;
+  box-shadow:0 6px 16px rgba(255,183,3,.28);
+}
+.copy svg{width:14px;height:14px}
+.bc-num{
+  direction:ltr;font-family:'Lalezar','Vazirmatn',sans-serif;
+  font-size:clamp(1.45rem,6.6vw,2.05rem);letter-spacing:3px;
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  position:relative;z-index:1;text-shadow:0 3px 12px rgba(0,0,0,.32);
+}
+.bc-num span{background:rgba(255,255,255,.07);padding:4px 10px;border-radius:11px;border:1px solid rgba(255,255,255,.1)}
+.bc-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;position:relative;z-index:1}
+.bc-name{font-size:.92rem;font-weight:600;color:#fff}
+.bc-hint{font-size:.72rem;color:rgba(255,255,255,.7)}
+
+.sheba{
+  margin-top:12px;width:100%;border:1px solid rgba(18,38,42,.08);font:inherit;text-align:right;cursor:pointer;
+  background:var(--paper);border-radius:20px;padding:16px 20px;
+  box-shadow:0 12px 26px rgba(0,0,0,.18);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.sheba:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(0,0,0,.24)}
+.sheba .l{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted);font-weight:600}
+.sheba .l i{
+  font-style:normal;color:var(--ink2);background:var(--paper2);
+  padding:4px 13px;border-radius:999px;font-size:.74rem;
+}
+.sheba .n{
+  direction:ltr;text-align:right;font-weight:700;font-size:.94rem;letter-spacing:1.2px;
+  margin:10px 0 4px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.sheba .o{font-size:.78rem;color:var(--muted)}
 
 .back{
   display:flex;justify-content:center;align-items:center;gap:8px;margin:38px auto 0;max-width:260px;
@@ -168,7 +240,11 @@ h2::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--
 }
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:400px){.contact{grid-template-columns:1fr}}
+@media (max-width:480px){
+  .b-ad-contact{padding:22px 18px}
+  .bankcard{padding:20px;aspect-ratio:auto;min-height:205px;gap:18px}
+  .bc-num{gap:8px;letter-spacing:1.5px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -208,20 +284,18 @@ h2::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--
 
   <h2>تماس جهت تبلیغات</h2>
   <div class="contact">
-    <a class="btn b-tg" rel="nofollow" href="https://t.me/PayamGir55" target="_blank">
-      <span class="badge">پیشنهادی</span>
-      <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.93 6.686-1.67 7.862c-.123.557-.453.693-.918.432l-2.54-1.872-1.226 1.178c-.136.135-.25.248-.511.248l.181-2.594 4.705-4.25c.204-.181-.044-.282-.317-.1l-5.813 3.66-2.504-.782c-.544-.17-.555-.544.113-.806l9.78-3.77c.452-.164.847.11.72.794z"/></svg></div>
-      <div><b>پشتیبانی تلگرام</b><span class="s">PayamGir55</span></div>
+    <a class="btn b-ad-contact" href="https://cafenet55.github.io/contact.html" target="_blank" rel="noopener">
+      <div class="ic-stack">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.93 6.686-1.67 7.862c-.123.557-.453.693-.918.432l-2.54-1.872-1.226 1.178c-.136.135-.25.248-.511.248l.181-2.594 4.705-4.25c.204-.181-.044-.282-.317-.1l-5.813 3.66-2.504-.782c-.544-.17-.555-.544.113-.806l9.78-3.77c.452-.164.847.11.72.794z"/></svg>
+      </div>
+      <div class="txt">
+        <b>تماس جهت تبلیغات</b>
+        <span class="s">ثبت سفارش و هماهنگی</span>
+      </div>
+      <div class="arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </div>
     </a>
-    <a class="btn b-eitaa" rel="nofollow" href="https://eitaa.com/PayamGir55" target="_blank">
-      <div class="ic"><img src="https://cafenet55.github.io/images/Eitaa_Logo.png" alt="ایتا" style="border-radius:5px"></div>
-      <div><b>پشتیبانی ایتا</b><span class="s">PayamGir55</span></div>
-    </a>
-    <a class="btn b-tel" href="tel:+989394451455">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
-      <div><b>شماره موبایل</b><span class="s" style="direction:rtl">پیام‌رسان تلگرام و ایتا</span></div>
-    </a>
-    <p class="hint">همواره در تلگرام سریع‌تر پاسخ می‌دهیم.</p>
   </div>
 
   <h2>شرایط تبلیغ</h2>
@@ -257,16 +331,30 @@ h2::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--
   </nav>
 
   <h2>اطلاعات پرداخت</h2>
-  <button class="bankcard" type="button" onclick="copyText('5041721228069770','شماره کارت کپی شد')" aria-label="کپی شماره کارت">
-    <div class="bc-top"><span class="chip"></span><span class="copy">برای کپی بزنید</span></div>
-    <div class="bc-num"><span>5041</span><span>7212</span><span>2806</span><span>9770</span></div>
-    <div class="bc-name">سیدمحمدرضا طلوع مقدم سبزوار</div>
-  </button>
-  <button class="sheba" type="button" onclick="copyText('IR600700010001112302809001','شماره شبا کپی شد')" aria-label="کپی شماره شبا">
-    <div class="l">شماره شبا <i>کپی</i></div>
-    <div class="n">IR60 0700 0100 0111 2302 8090 01</div>
-    <div class="o">سیدمحمدرضا طلوع مقدم سبزوار</div>
-  </button>
+  <section class="pay-wrap">
+    <button class="bankcard" type="button" onclick="copyText('5041721228069770','شماره کارت کپی شد')" aria-label="کپی شماره کارت">
+      <div class="bc-top">
+        <div class="bc-brand">
+          <span class="chip"></span>
+          <span class="bc-label">کارت بانکی</span>
+        </div>
+        <span class="copy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          کپی کارت
+        </span>
+      </div>
+      <div class="bc-num"><span>5041</span><span>7212</span><span>2806</span><span>9770</span></div>
+      <div class="bc-foot">
+        <div class="bc-name">سیدمحمدرضا طلوع مقدم سبزوار</div>
+        <div class="bc-hint">لمس کنید تا کپی شود</div>
+      </div>
+    </button>
+    <button class="sheba" type="button" onclick="copyText('IR600700010001112302809001','شماره شبا کپی شد')" aria-label="کپی شماره شبا">
+      <div class="l">شماره شبا <i>کپی</i></div>
+      <div class="n">IR60 0700 0100 0111 2302 8090 01</div>
+      <div class="o">سیدمحمدرضا طلوع مقدم سبزوار</div>
+    </button>
+  </section>
 
   <a href="/" class="back">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
