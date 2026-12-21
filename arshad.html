@@ -137,6 +137,60 @@
       font-weight: 800;
     }
 
+    .important-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-right: 4px solid #dca020;
+      color: var(--warn-ink);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .important-note-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: #78350f;
+      margin-bottom: 4px;
+    }
+
+    .important-note p {
+      margin: 0 0 8px;
+      color: var(--warn-ink);
+      font-weight: 600;
+    }
+
+    .important-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0 10px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid #dfb658;
+      color: var(--brand);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .guide-link:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -492,7 +546,7 @@
 
       <div class="fee-box">
         <span>هزینه ثبت‌نام</span>
-        <strong>250 هزار تومان</strong>
+        <strong>250 هزارتومان</strong>
       </div>
     </header>
 
@@ -601,7 +655,21 @@
               <strong>کارت بانکی دارای رمز پویا اینترنتی</strong>
             </div>
           </li>
+          <li>
+            <span class="doc-emoji" aria-hidden="true">💳</span>
+            <div class="doc-content">
+              <strong>هزینه سامانه 1/695 هزارتومان</strong>
+              <div class="doc-note">از کارت رمز پویا شما کسر خواهد شد</div>
+            </div>
+          </li>
         </ul>
+
+        <aside class="important-note" role="note" aria-label="نکته مهم">
+          <div class="important-note-title">⚠️ نکته مهم</div>
+          <p>⚠️ لطفاً توجه کنید هزینه‌های پرداختی تحت هیچ عنوان قابل بازگشت نیستند.</p>
+          <a class="guide-link" href="http://www8.sanjesh.org/download/1406/arshad/NOTERegArshad1406_v1.pdf" target="_blank" rel="noopener noreferrer">📌 دفترچه راهنما ثبت‌نام</a>
+          <p>⚠️ قبل از ثبت‌نام، حتماً دفترچه راهنمای آزمون را با دقت و به‌طور کامل مطالعه کنید. در صورتی که شرایط لازم را دارید، اقدام به ثبت‌نام نمایید؛ چون هزینه‌های سامانه و سایر هزینه‌ها تحت هیچ عنوان قابل بازگشت نیستند.</p>
+        </aside>
       </section>
 
       <!-- راه‌های ارتباطی -->
