@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <title>ثبت‌نام مسکن استیجاری «آشیان» | پیام‌گیر طلوع</title>
+  <title>ثبت‌نام مسکن استیجاری (طرح آشیان) | پیام‌گیر طلوع</title>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -113,37 +113,28 @@
       color: var(--muted);
     }
 
-    .stats-grid {
+    .fee-box {
       margin-top: 18px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .stat-box {
-      padding: 14px 16px;
+      padding: 16px 18px;
       border-radius: 18px;
       background: linear-gradient(135deg, var(--brand), #157a5d);
       color: #ffffff;
-      box-shadow: 0 10px 22px rgba(15, 92, 70, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 22px rgba(15, 92, 70, 0.18);
     }
 
-    .stat-box.soft {
-      background: var(--surface-soft);
-      color: var(--ink);
-      border: 1px solid #cce0d5;
-      box-shadow: none;
-    }
-
-    .stat-box span {
-      display: block;
-      font-size: 12px;
-      opacity: 0.88;
+    .fee-box span {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
       font-weight: 600;
     }
 
-    .stat-box strong {
-      font-size: clamp(16px, 4vw, 20px);
+    .fee-box strong {
+      font-size: clamp(18px, 4.4vw, 22px);
       font-weight: 800;
     }
 
@@ -263,27 +254,21 @@
     }
 
     .provinces-box {
-      margin: 12px 0 16px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: #fcfefd;
-      border: 1px solid var(--line);
-      border-right: 4px solid var(--brand);
-    }
-
-    .provinces-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--brand);
-      margin-bottom: 8px;
-    }
-
-    .provinces-text {
-      margin: 0;
-      font-size: 13.5px;
-      font-weight: 700;
+      margin: 0 0 14px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--brand-soft);
+      border: 1px solid #b9dac9;
       color: var(--ink);
+      font-size: 13px;
       line-height: 1.9;
+    }
+
+    .provinces-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--brand);
+      font-weight: 800;
     }
 
     .docs-intro {
@@ -456,7 +441,7 @@
     }
 
     .channel-link.featured:hover {
-      background: linear-gradient(135deg, #d8f0ff 0%, #e7f6ff 0%, #f1faff 100%);
+      background: linear-gradient(135deg, #d8f0ff 0%, #e7f6ff 100%);
       border-color: #1b8cc4;
       transform: translateY(-1px);
     }
@@ -536,9 +521,6 @@
         padding: 18px;
         border-radius: 20px;
       }
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
       .copy-btn {
         width: 100%;
         justify-content: center;
@@ -559,18 +541,12 @@
     </div>
 
     <header class="hero">
-      <h1>🏠 آغاز ثبت‌نام مسکن استیجاری «آشیان»</h1>
+      <h1>🏠 آغاز ثبت‌نام مسکن استیجاری در ۱۵ استان</h1>
       <p>پس از واریز، رسید واریزی و مدارک را از طریق پیام‌رسان‌ها (ترجیحاً تلگرام) ارسال کنید.</p>
 
-      <div class="stats-grid">
-        <div class="stat-box">
-          <span>ظرفیت این مرحله</span>
-          <strong>۱,۷۰۶ واحد در ۳۱ شهر</strong>
-        </div>
-        <div class="stat-box soft">
-          <span>مهلت ثبت‌نام</span>
-          <strong>۳ روز</strong>
-        </div>
+      <div class="fee-box">
+        <span>هزینه ثبت‌نام</span>
+        <strong>400 هزار تومان</strong>
       </div>
     </header>
 
@@ -597,27 +573,24 @@
 
       <!-- جزئیات طرح و مدارک لازم -->
       <section class="panel">
-        <h2 class="panel-title">🔰 جزئیات طرح و مدارک لازم</h2>
+        <h2 class="panel-title">🔰 جزئیات طرح «آشیان» و مدارک لازم</h2>
 
         <p class="plan-intro">
-          ثبت‌نام طرح «آشیان» برای واگذاری واحدهای مسکونی استیجاری به زوج‌های جوان فاقد مسکن و واجد شرایط انجام می‌شود.
+          ثبت‌نام طرح «آشیان» از ساعت ۱۰ صبح روز چهارشنبه ۲ دی‌ماه در ۱۵ استان کشور آغاز می‌شود. در این مرحله ۱۷۰۶ واحد مسکونی استیجاری در ۳۱ شهر برای واگذاری به زوج‌های جوان فاقد مسکن و واجد شرایط اختصاص یافته است.
         </p>
 
         <ul class="schedule-list">
-          <li>🔹 شروع ثبت‌نام: ساعت ۱۰ صبح روز چهارشنبه ۲ دی‌ماه</li>
-          <li>📍 تعداد استان‌های مشمول: ۱۵ استان کشور</li>
-          <li>🏘 ظرفیت واگذاری: ۱,۷۰۶ واحد مسکونی در ۳۱ شهر</li>
+          <li>🔹 شروع ثبت‌نام: چهارشنبه ۲ دی‌ماه از ساعت ۱۰ صبح</li>
           <li>⏳ مهلت ثبت‌نام: ۳ روز</li>
+          <li>🏘 ظرفیت مرحله: ۱۷۰۶ واحد مسکونی در ۳۱ شهر</li>
         </ul>
 
         <div class="provinces-box">
-          <div class="provinces-title">📍 استان‌های مشمول</div>
-          <p class="provinces-text">
-            آذربایجان شرقی، آذربایجان غربی، اصفهان، لرستان، چهارمحال و بختیاری، هرمزگان، کردستان، سمنان، خوزستان، البرز، مازندران، تهران، ایلام، سیستان و بلوچستان و فارس
-          </p>
+          <strong>📍 استان‌های مشمول:</strong>
+          آذربایجان شرقی، آذربایجان غربی، اصفهان، لرستان، چهارمحال و بختیاری، هرمزگان، کردستان، سمنان، خوزستان، البرز، مازندران، تهران، ایلام، سیستان و بلوچستان و فارس.
         </div>
 
-        <p class="docs-intro">مدارک و اطلاعات مورد نیاز ثبت‌نام:</p>
+        <p class="docs-intro">📑 مدارک و اطلاعات مورد نیاز ثبت‌نام (پس از واریز وجه ارسال کنید):</p>
 
         <ul class="docs-list">
           <li>
@@ -634,7 +607,7 @@
           </li>
           <li>
             <span class="doc-emoji" aria-hidden="true">🏠</span>
-            <div class="doc-content"><strong>کد ملی صاحب‌خانه (مالک محل سکونت فعلی)</strong></div>
+            <div class="doc-content"><strong>کد ملی صاحب‌خانه</strong> (مالک محل سکونت فعلی)</div>
           </li>
           <li>
             <span class="doc-emoji" aria-hidden="true">📱</span>
@@ -643,7 +616,8 @@
         </ul>
 
         <p class="guide-warn">
-          ⚠️ پیش از تکمیل ثبت‌نام، از صحت مدارک و کدهای اعلامی اطمینان حاصل کنید و ارسال اطلاعات را به ساعات پایانی مهلت ۳ روزه موکول نکنید.
+          ⚠️ قبل از ثبت‌نام، شرایط واجدین شرایط و اطلاعات خانوار را با دقت بررسی کنید.<br>
+          ثبت‌نام را به روزهای پایانی موکول نکنید.
         </p>
       </section>
 
