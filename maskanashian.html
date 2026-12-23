@@ -99,6 +99,16 @@
       box-shadow: 0 10px 28px rgba(19, 40, 32, 0.05);
     }
 
+    .hero-banner {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+      display: block;
+    }
+
     .hero h1 {
       margin: 0 0 6px;
       font-size: clamp(20px, 4.6vw, 26px);
@@ -253,6 +263,25 @@
       color: var(--ink);
     }
 
+    .conditions-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .conditions-list li {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fcfefd;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.85;
+    }
+
     .provinces-box {
       margin: 0 0 14px;
       padding: 13px 15px;
@@ -266,9 +295,25 @@
 
     .provinces-box strong {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       color: var(--brand);
       font-weight: 800;
+    }
+
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .city-item {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #cce0d5;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.75;
     }
 
     .docs-intro {
@@ -525,7 +570,7 @@
         width: 100%;
         justify-content: center;
       }
-      .channels {
+      .channels, .cities-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -541,12 +586,13 @@
     </div>
 
     <header class="hero">
-      <h1>🏠 آغاز ثبت‌نام مسکن استیجاری در ۱۵ استان</h1>
+      <img class="hero-banner" src="https://cafenet55.github.io/images/ashian.jpeg" alt="بنر ثبت‌نام طرح مسکن استیجاری آشیان">
+      <h1>🏠 ثبت‌نام طرح مسکن استیجاری «آشیان»</h1>
       <p>پس از واریز، رسید واریزی و مدارک را از طریق پیام‌رسان‌ها (ترجیحاً تلگرام) ارسال کنید.</p>
 
       <div class="fee-box">
-        <span>هزینه ثبت‌نام</span>
-        <strong>400 هزار تومان</strong>
+        <span>هزینه ثبت درخواست</span>
+        <strong>۵۰۰ هزار تومان</strong>
       </div>
     </header>
 
@@ -571,23 +617,47 @@
         </div>
       </section>
 
-      <!-- جزئیات طرح و مدارک لازم -->
+      <!-- جزئیات طرح، شرایط و مدارک لازم -->
       <section class="panel">
-        <h2 class="panel-title">🔰 جزئیات طرح «آشیان» و مدارک لازم</h2>
+        <h2 class="panel-title">🔰 شرایط و ضوابط طرح «آشیان»</h2>
 
         <p class="plan-intro">
-          ثبت‌نام طرح «آشیان» از ساعت ۱۰ صبح روز چهارشنبه ۲ دی‌ماه در ۱۵ استان کشور آغاز می‌شود. در این مرحله ۱۷۰۶ واحد مسکونی استیجاری در ۳۱ شهر برای واگذاری به زوج‌های جوان فاقد مسکن و واجد شرایط اختصاص یافته است.
+          ثبت‌نام طرح «آشیان» برای واگذاری واحدهای مسکونی استیجاری به زوج‌های جوان فاقد مسکن و واجد شرایط فعال است. حداکثر مدت استفاده هر خانوار از واحدها <strong>۵ سال</strong> خواهد بود.
         </p>
 
         <ul class="schedule-list">
-          <li>🔹 شروع ثبت‌نام: چهارشنبه ۲ دی‌ماه از ساعت ۱۰ صبح</li>
-          <li>⏳ مهلت ثبت‌نام: ۳ روز</li>
-          <li>🏘 ظرفیت مرحله: ۱۷۰۶ واحد مسکونی در ۳۱ شهر</li>
+          <li>⏳ مهلت ثبت‌نام: فقط ۲ روز</li>
+          <li>🏠 مدت استفاده از واحدها: حداکثر ۵ سال</li>
+        </ul>
+
+        <ul class="conditions-list">
+          <li>🔹 از تاریخ ازدواج رسمی زوجین نباید بیش از ۵ سال گذشته باشد.</li>
+          <li>🔹 متقاضی، همسر و افراد تحت تکفل باید در ۵ سال اخیر فاقد هرگونه مسکن، ملک یا زمین با کاربری مسکونی در سراسر کشور باشند.</li>
+          <li>🔹 متقاضیان باید در دهک‌های درآمدی ۱ تا ۶ قرار داشته باشند.</li>
+          <li>🔹 متقاضی یا همسر وی باید حداقل ۵ سال سابقه سکونت در شهر مورد تقاضا داشته باشد.</li>
+          <li>🔹 متقاضی و همسر وی باید دارای فرم ج سبز باشند؛ یعنی قبلاً از امکانات دولتی مسکن یا زمین استفاده نکرده باشند.</li>
+          <li>🔹 ثبت خوداظهاری محل اقامت در سامانه ملی املاک و اسکان، پیش از ثبت درخواست الزامی است.</li>
         </ul>
 
         <div class="provinces-box">
-          <strong>📍 استان‌های مشمول:</strong>
-          آذربایجان شرقی، آذربایجان غربی، اصفهان، لرستان، چهارمحال و بختیاری، هرمزگان، کردستان، سمنان، خوزستان، البرز، مازندران، تهران، ایلام، سیستان و بلوچستان و فارس.
+          <strong>📍 فهرست شهرهای مشمول طرح آشیان:</strong>
+          <div class="cities-grid">
+            <div class="city-item"><strong>آذربایجان شرقی:</strong> تبریز، شهر جدید سهند</div>
+            <div class="city-item"><strong>آذربایجان غربی:</strong> ارومیه، شهر جدید گلمان</div>
+            <div class="city-item"><strong>اصفهان:</strong> اصفهان، شهر جدید بهارستان، شهر جدید فولادشهر</div>
+            <div class="city-item"><strong>البرز:</strong> اشتهارد، کرج، هشتگرد، شهر جدید مهستان</div>
+            <div class="city-item"><strong>ایلام:</strong> دهلران</div>
+            <div class="city-item"><strong>تهران:</strong> تهران، قرچک، شهر جدید اندیشه</div>
+            <div class="city-item"><strong>چهارمحال و بختیاری:</strong> شهرکرد</div>
+            <div class="city-item"><strong>خوزستان:</strong> آبادان، اهواز، بندر ماهشهر، شهر جدید رامین، شهر جدید شیرین‌شهر</div>
+            <div class="city-item"><strong>سمنان:</strong> سمنان</div>
+            <div class="city-item"><strong>سیستان و بلوچستان:</strong> چابهار</div>
+            <div class="city-item"><strong>فارس:</strong> اردکان، سعادت‌شهر، فراشبند، گراش</div>
+            <div class="city-item"><strong>کردستان:</strong> سنندج</div>
+            <div class="city-item"><strong>لرستان:</strong> ازنا، بروجرد، پلدختر، خرم‌آباد</div>
+            <div class="city-item"><strong>مازندران:</strong> ساری، نکا، سورک</div>
+            <div class="city-item"><strong>هرمزگان:</strong> بندرعباس</div>
+          </div>
         </div>
 
         <p class="docs-intro">📑 مدارک و اطلاعات مورد نیاز ثبت‌نام (پس از واریز وجه ارسال کنید):</p>
@@ -616,8 +686,9 @@
         </ul>
 
         <p class="guide-warn">
-          ⚠️ قبل از ثبت‌نام، شرایط واجدین شرایط و اطلاعات خانوار را با دقت بررسی کنید.<br>
-          ثبت‌نام را به روزهای پایانی موکول نکنید.
+          ⚠️ ثبت درخواست و تأیید آن در سامانه، به منزله تعهد قطعی وزارت راه و شهرسازی برای تخصیص واحد نیست.<br>
+          ▪️ در صورت بیشتر بودن متقاضیان، اولویت‌بندی بر اساس تعداد فرزندان، دهک درآمدی، میزان آسیب درآمدی و وضعیت خانوار (مانند عضو معلول یا سالمند) انجام می‌شود.<br>
+          ▪️ شرایط متقاضیان هر سال مجدداً بررسی می‌شود و در صورت خروج از دهک‌های ۱ تا ۶، در پایان قرارداد باید نسبت به تخلیه اقدام شود.
         </p>
       </section>
 
@@ -691,7 +762,7 @@
             <span class="arrow">←</span>
           </a>
 
-          <a class="channel-link save-contact" href="./images/Payamgir55.vcf" download>
+          <a class="channel-link save-contact" href="https://cafenet55.github.io/images/Payamgir55.vcf" download>
             <span class="channel-main">
               <span class="channel-svg" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
