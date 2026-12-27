@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<title>کافی‌نت طلوع | دانلود تلگرام، اینستاگرام، تیک‌تاک، ایتا و کم‌اسکنر</title>
-<meta name="description" content="لینک‌های دانلود رسمی تلگرام، اینستاگرام، تیک‌تاک، ایتا و کم‌اسکنر برای اندروید، آیفون و دسکتاپ.">
+<title>کافی‌نت طلوع | دانلود اپلیکیشن طلوع، تلگرام، اینستاگرام، تیک‌تاک، ایتا و کم‌اسکنر</title>
+<meta name="description" content="لینک‌های دانلود رسمی اپلیکیشن کافی‌نت طلوع، تلگرام، اینستاگرام، تیک‌تاک، ایتا و کم‌اسکنر برای اندروید، آیفون و دسکتاپ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
     }
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-tap-highlight-color:transparent}
+  html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
   body{
     font-family:'Vazirmatn',system-ui,Tahoma,sans-serif;
     background:var(--glow) no-repeat,var(--bg);
@@ -30,21 +30,30 @@
   }
   a{color:inherit}
   svg.i{width:20px;height:20px;flex-shrink:0}
-  .page{max-width:720px;margin:0 auto;padding:2.25rem 1.1rem 2.5rem}
+  .page{max-width:720px;margin:0 auto;padding:1.25rem 1.1rem 2.5rem}
+
+  /* Top Navigation */
+  .top-nav{display:flex;justify-content:flex-end;margin-bottom:1rem}
+  .home-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 14px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);
+    text-decoration:none;font-weight:700;font-size:.85rem;
+    color:var(--text);transition:border-color .2s, background .2s;
+  }
+  .home-btn:hover{border-color:var(--sun);background:var(--soft)}
+  .home-btn svg{width:16px;height:16px;color:var(--sun2)}
 
   /* Hero */
-  .hero{text-align:center;margin-bottom:2rem}
+  .hero{text-align:center;margin-bottom:1.6rem}
   .badge{
     display:inline-flex;align-items:center;gap:8px;
     font-size:.85rem;font-weight:700;
     background:var(--card);border:1px solid var(--line);border-radius:999px;
-    padding:5px 14px 5px 10px;margin-bottom:1.1rem;
+    padding:5px 14px 5px 10px;
   }
   .badge i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--sun),var(--sun2));display:grid;place-items:center;color:#fff}
   .badge i svg{width:13px;height:13px}
-  h1{font-size:clamp(1.9rem,6vw,2.9rem);font-weight:800;line-height:1.35;letter-spacing:-.01em}
-  h1 em{font-style:normal;color:var(--sun2)}
-  .lead{color:var(--muted);max-width:480px;margin:.8rem auto 0;font-size:.95rem}
 
   /* App cards */
   .apps{display:flex;flex-direction:column;gap:16px}
@@ -53,13 +62,16 @@
     background:var(--card);border:1px solid var(--line);border-radius:24px;
     padding:1.4rem;border-top:4px solid var(--a);
   }
+  .app.tolo{--a:#ff7a18}
   .app.ig{--a:#e3237a}
   .app.tt{--a:#fe2c55}
   .app.et{--a:#f08a14}
   .app.cs{--a:#12a594}
   .head{display:flex;align-items:center;gap:14px;margin-bottom:.7rem}
-  .logo{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;flex-shrink:0;background:var(--a);color:#fff}
+  .logo{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;flex-shrink:0;background:var(--a);color:#fff;overflow:hidden}
   .logo svg{width:32px;height:32px}
+  .app.tolo .logo{background:#fff;border:1px solid var(--line)}
+  .app.tolo .logo img{width:100%;height:100%;object-fit:cover;display:block}
   .app.ig .logo{background:linear-gradient(45deg,#ff7a2f,#e3237a 55%,#6a35e0)}
   .app.tt .logo{background:#000;border:1px solid var(--line)}
   .app.et .logo{background:#fff;border:1px solid var(--line)}
@@ -140,9 +152,28 @@
   .pill.alt{border:1.5px solid currentColor}
   .pill:hover{filter:brightness(1.1)}
 
+  /* Back to Top Button */
+  .back-to-top{
+    position:fixed;bottom:22px;left:22px;z-index:99;
+    width:46px;height:46px;border-radius:50%;
+    background:linear-gradient(135deg,var(--sun),var(--sun2));
+    color:#fff;border:none;cursor:pointer;
+    display:grid;place-items:center;
+    box-shadow:0 4px 14px rgba(255,94,58,.35);
+    opacity:0;visibility:hidden;transform:translateY(10px);
+    transition:opacity .25s ease, visibility .25s ease, transform .25s ease;
+  }
+  .back-to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+  .back-to-top:hover{filter:brightness(1.08);transform:translateY(-2px)}
+  .back-to-top:active{transform:translateY(0)}
+  .back-to-top svg{width:22px;height:22px}
+
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:1.75rem}
-  a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-  @media (max-width:480px){.links{grid-template-columns:1fr}}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+  @media (max-width:480px){
+    .links{grid-template-columns:1fr}
+    .back-to-top{bottom:16px;left:16px;width:42px;height:42px}
+  }
 </style>
 </head>
 <body>
@@ -162,13 +193,35 @@
 
 <main class="page">
 
+  <!-- Top Navigation (Home link at top-left) -->
+  <nav class="top-nav">
+    <a class="home-btn" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+      <span>صفحه اصلی</span>
+    </a>
+  </nav>
+
   <header class="hero">
     <div class="badge"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg></i>دانلود کن، نصب کن</div>
-    <h1>نصب کن، وصل شو،<br><em>هر جا که هستی</em></h1>
-    <p class="lead">تلگرام رو نصب کن، اینستاگرام و تیک‌تاک رو کنارش داشته باش، برای اطمینان خاطر بیشتر ایتا رو هم همراهت نگه دار، و با کم‌اسکنر جزوه‌هات رو برای پرینت آماده کن.</p>
   </header>
 
   <div class="apps">
+
+    <!-- CAFENET TOLO APP -->
+    <section class="app tolo">
+      <div class="head">
+        <span class="logo"><img src="https://cafenet55.github.io/images/CafeNet55_Logo.png" alt="اپلیکیشن کافی‌نت طلوع" width="56" height="56" loading="eager"></span>
+        <div><h2>اپلیکیشن کافی‌نت طلوع</h2><small>اطلاع‌رسانی و خدمات آنلاین</small></div>
+      </div>
+      <p class="desc">ثبت نام ها رو از دست نده! با نصب اپلیکیشن طلوع به جدیدترین ثبت نام های روز دسترسی خواهید داشت.</p>
+      <div class="links">
+        <a class="dl" href="https://drive.google.com/file/d/1e3vCmZp16tUFvVc1JCc033OXbIPBUSam/view?usp=drive_link" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>دانلود از گوگل درایو<svg class="go"><use href="#go"/></svg></a>
+        <a class="dl" href="https://1drv.ms/u/c/31a3ac943cafb8ee/IQBseoH0IcTLQqsH7sElvXxlAfIRHkHxBIRUF_lV1Ss9yXg?e=QceQ1o" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>دانلود از وان درایو<svg class="go"><use href="#go"/></svg></a>
+        <a class="dl" href="https://drive.proton.me/urls/C1BZ71VA84#VDBK7gypd4vs" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>دانلود از پروتون درایو<svg class="go"><use href="#go"/></svg></a>
+        <a class="dl" href="https://github.com/cafenet55/cafenet-tolo/releases/download/v1.0/CafeNetTolo-v1.0.apk" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>دانلود از گیتهاب<svg class="go"><use href="#go"/></svg></a>
+        <a class="dl" href="https://t.me/CafeNet55/20134" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>دانلود از تلگرام<svg class="go"><use href="#go"/></svg></a>
+      </div>
+    </section>
 
     <!-- TELEGRAM -->
     <section class="app tg">
@@ -288,5 +341,26 @@
 
   <footer>لینک‌های دانلود مستقیم هستند؛ نسخه‌های مود (در صورت وجود) غیررسمی‌اند.</footer>
 </main>
+
+<!-- Back to Top Button (bottom-left) -->
+<button type="button" class="back-to-top" id="backToTop" aria-label="بازگشت به بالای صفحه">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<script>
+  const backToTopBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      backToTopBtn.classList.add('show');
+    } else {
+      backToTopBtn.classList.remove('show');
+    }
+  });
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
 </body>
 </html>
