@@ -2,8 +2,9 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8" />
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0b1220" />
+<meta name="theme-color" content="#fffaf4">
 <meta name="description" content="پیام‌گیر کافی‌نت طلوع؛ ثبت‌نام و ارتباط سریع از طریق تلگرام" />
 <title>پیام‌گیر طلوع</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,10 +19,7 @@
   --hero-1:#0b1730; --hero-2:#12315a;
   --r:20px;
 }
-@media (prefers-color-scheme:dark){
-  :root{--ink:#f2f5fb;--ink2:#b9c1d6;--ink3:#7b849c;--bg:#070b14;--card:#141b2b;--line:rgba(255,255,255,.09);
-    --hero-1:#0d1a33;--hero-2:#14396b}
-}
+
 body{font-family:'Vazirmatn',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100svh;
   -webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 a{color:inherit;text-decoration:none}
@@ -86,6 +84,7 @@ a{color:inherit;text-decoration:none}
 .extra-main{display:inline-flex;align-items:center;gap:10px}
 .extra-ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--tg) 14%,transparent);color:var(--tg);font-size:17px;flex-shrink:0}
 .extra-arr{color:var(--tg);font-weight:800}
+.extra-ico.hooshmand-icon{overflow:hidden;background:#fff;padding:0}.extra-ico.hooshmand-icon img{width:100%;height:100%;display:block;object-fit:cover}
 .extra-link.save-contact{grid-column:1 / -1;background:color-mix(in srgb,var(--tg) 8%,var(--bg));border-color:color-mix(in srgb,var(--tg) 30%,var(--line))}
 .extra-link.save-contact:hover{background:color-mix(in srgb,var(--tg) 14%,var(--bg));border-color:var(--tg)}
 
@@ -107,6 +106,33 @@ a{color:inherit;text-decoration:none}
 .back{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:99px;font-size:13px;font-weight:600;color:var(--ink2);
   background:var(--card);border:1px solid var(--line)}
 .back:hover{color:var(--ink)}
+</style>
+<style>
+/* ===== بازطراحی روشن هم‌سبک صفحه اصلی کافی‌نت طلوع ===== */
+:root{color-scheme:light;--bg:#fffaf4;--card:#fff;--surface:#fff;--surface-2:#fff6ea;--ink:#1a2340;--ink2:#3d4763;--ink3:#8a90a3;--text:#1a2340;--muted:#6b7280;--line:#f1e6d8;--paper:#fff;--paper2:#fff6ea;--red:#e0242e;--orange:#f2762e;--amber:#f5a623;--green:#e0242e;--green-d:#c81e28;--on-green:#fff;--tint:#fde3e5;--ok:#e0242e;--ok-bg:#fde3e5;--accent:#e0242e;--accent-soft:#fde3e5;--marquee:#f5a623;--saffron:#f5a623;--coral:#e0242e;--brand:#e0242e;--brand2:#f5a623;--glow:none;--shadow:0 6px 24px rgba(180,90,20,.08);--glow-a:rgba(245,166,35,.25);--glow-b:rgba(224,36,46,.10);--hero-1:#c81e28;--hero-2:#f2762e}
+body{background:radial-gradient(90% 380px at 50% -60px,rgba(255,183,77,.45),rgba(255,183,77,0) 70%),radial-gradient(60% 260px at 85% 0,rgba(224,36,46,.10),rgba(224,36,46,0) 70%),#fffaf4!important;color:#1a2340}
+body::before{display:none}
+h1{color:#1a2340}
+h2{color:#1a2340}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(245,166,35,.65);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.hero{background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.35),transparent 60%),linear-gradient(120deg,#c81e28,#e0242e 40%,#f2762e 80%,#f5a623 115%);box-shadow:0 18px 40px rgba(224,36,46,.30);border:0}
+.hero .title{color:#fff}.sub{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);border-right-color:#fff;color:#fff}
+.status{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.45);color:#fff}.status b{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.logo img{border-radius:28px;box-shadow:0 0 0 5px #fff}
+.extra-box{box-shadow:0 6px 24px rgba(180,90,20,.08)}
+.extra-link{background:#fffaf4}.extra-link:hover{border-color:#f5a623}
+.extra-ico{background:#fde3e5;color:#e0242e}.extra-arr{color:#e0242e}
+.extra-note{background:#fffaf4;border-right-color:#f5a623}
+.install{border-color:rgba(245,166,35,.6);background:rgba(245,166,35,.08)}
+.install a{background:linear-gradient(120deg,#e0242e,#f2762e)}.install a:hover{background:#c81e28}
+.back{box-shadow:0 6px 24px rgba(180,90,20,.08)}
+/* رنگ اصلی دکمه هوشمندجان (از نسخه اصلی) */
+.extra-link.hooshmand-link{background:#eef3f9;border-color:rgba(12,19,34,.09);color:#0c1322}
+.extra-link.hooshmand-link:hover{border-color:#229ED9}
+.extra-link.hooshmand-link .extra-ico{background:color-mix(in srgb,#229ED9 14%,transparent);color:#229ED9}
+.extra-link.hooshmand-link .extra-arr{color:#229ED9}
 </style>
 </head>
 <body>
@@ -132,10 +158,10 @@ a{color:inherit;text-decoration:none}
   <section class="extra-box">
     <h3>سایر راه‌های ارتباطی</h3>
     <div class="extra-grid">
-      <a class="extra-link" href="https://t.me/PayamGir55bot" target="_blank" rel="noopener noreferrer">
+      <a class="extra-link hooshmand-link" href="https://t.me/PayamGir55bot" target="_blank" rel="noopener noreferrer">
         <span class="extra-main">
-          <span class="extra-ico" aria-hidden="true">🤖</span>
-          <span>بات پیام‌گیر طلوع</span>
+          <span class="extra-ico hooshmand-icon" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt="" width="32" height="32" decoding="async"></span>
+          <span>هوشمندجان!</span>
         </span>
         <span class="extra-arr">←</span>
       </a>
@@ -164,10 +190,10 @@ a{color:inherit;text-decoration:none}
 
     <div class="extra-notes">
       <div class="extra-note">
-        <strong>نکته:</strong> 🤖 اگر در تلگرام ریپورت و محدود هستید از <strong>بات پیام‌گیر طلوع</strong> در تلگرام استفاده کنید.
+        <strong>نکته:</strong> 🤖 اگر در تلگرام ریپورت و محدود هستید از <strong>هوشمندجان!</strong> در تلگرام استفاده کنید.
       </div>
       <div class="extra-note">
-        <strong>نکته:</strong> ⚠️ اگر واریز صورت دادید حتماً از طریق <strong>فرم تماس</strong> و حتماً از گزینه <strong>تلگرام</strong> و <strong>بات پیام‌گیر طلوع</strong> با ما در ارتباط باشید.
+        <strong>نکته:</strong> ⚠️ اگر واریز صورت دادید حتماً از طریق <strong>فرم تماس</strong> و حتماً از گزینه <strong>تلگرام</strong> و <strong>هوشمندجان!</strong> با ما در ارتباط باشید.
       </div>
     </div>
   </section>
@@ -194,4 +220,3 @@ a{color:inherit;text-decoration:none}
 
 </body>
 </html>
-```[cite: 1]
