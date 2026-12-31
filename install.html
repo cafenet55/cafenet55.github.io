@@ -1,366 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
 <title>کافی‌نت طلوع | دانلود اپلیکیشن طلوع، تلگرام، اینستاگرام، تیک‌تاک، ایتا و کم‌اسکنر</title>
-<meta name="description" content="لینک‌های دانلود رسمی اپلیکیشن کافی‌نت طلوع، تلگرام، اینستاگرام، تیک‌تاک، ایتا و کم‌اسکنر برای اندروید، آیفون و دسکتاپ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f6f8fc; --card:#fff; --text:#10213f; --muted:#4f5c78; --line:#e4e9f2; --soft:#f1f4fa;
-    --sun:#ff9d17; --sun2:#ff5e3a;
-    --glow:radial-gradient(110% 360px at 50% 0,rgba(255,176,96,.45),rgba(255,176,96,0));
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0d1424; --card:#161f35; --text:#f2f5fb; --muted:#a4aec6; --line:#25304d; --soft:#1d2842;
-      --glow:radial-gradient(110% 360px at 50% 0,rgba(255,157,23,.22),rgba(255,157,23,0));
-    }
-  }
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
-  body{
-    font-family:'Vazirmatn',system-ui,Tahoma,sans-serif;
-    background:var(--glow) no-repeat,var(--bg);
-    color:var(--text);line-height:1.8;min-height:100vh;
-  }
-  a{color:inherit}
-  svg.i{width:20px;height:20px;flex-shrink:0}
-  .page{max-width:720px;margin:0 auto;padding:1.25rem 1.1rem 2.5rem}
-
-  /* Top Navigation */
-  .top-nav{display:flex;justify-content:flex-end;margin-bottom:1rem}
-  .home-btn{
-    display:inline-flex;align-items:center;gap:6px;
-    padding:7px 14px;border-radius:999px;
-    background:var(--card);border:1px solid var(--line);
-    text-decoration:none;font-weight:700;font-size:.85rem;
-    color:var(--text);transition:border-color .2s, background .2s;
-  }
-  .home-btn:hover{border-color:var(--sun);background:var(--soft)}
-  .home-btn svg{width:16px;height:16px;color:var(--sun2)}
-
-  /* Hero */
-  .hero{text-align:center;margin-bottom:1.6rem}
-  .badge{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:.85rem;font-weight:700;
-    background:var(--card);border:1px solid var(--line);border-radius:999px;
-    padding:5px 14px 5px 10px;
-  }
-  .badge i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--sun),var(--sun2));display:grid;place-items:center;color:#fff}
-  .badge i svg{width:13px;height:13px}
-
-  /* App cards */
-  .apps{display:flex;flex-direction:column;gap:16px}
-  .app{
-    --a:#1f9fe0;
-    background:var(--card);border:1px solid var(--line);border-radius:24px;
-    padding:1.4rem;border-top:4px solid var(--a);
-  }
-  .app.tolo{--a:#ff7a18}
-  .app.ig{--a:#e3237a}
-  .app.tt{--a:#fe2c55}
-  .app.et{--a:#f08a14}
-  .app.cs{--a:#12a594}
-  .head{display:flex;align-items:center;gap:14px;margin-bottom:.7rem}
-  .logo{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;flex-shrink:0;background:var(--a);color:#fff;overflow:hidden}
-  .logo svg{width:32px;height:32px}
-  .app.tolo .logo{background:#fff;border:1px solid var(--line)}
-  .app.tolo .logo img{width:100%;height:100%;object-fit:cover;display:block}
-  .app.ig .logo{background:linear-gradient(45deg,#ff7a2f,#e3237a 55%,#6a35e0)}
-  .app.tt .logo{background:#000;border:1px solid var(--line)}
-  .app.et .logo{background:#fff;border:1px solid var(--line)}
-  .app.et .logo img{width:38px;height:38px;object-fit:contain;display:block}
-  .app.cs .logo{background:linear-gradient(135deg,#19c3ad,#1b7fd1)}
-  h2{font-size:1.4rem;font-weight:800;line-height:1.3}
-  .head small{display:block;color:var(--muted);font-size:.8rem;font-weight:600}
-  .desc{color:var(--muted);font-size:.9rem;margin-bottom:1.1rem}
-
-  /* Steps */
-  .steps{
-    list-style:none;counter-reset:s;
-    margin:0 0 1.1rem;padding:.9rem 1rem;border-radius:14px;
-    background:var(--soft);font-size:.86rem;color:var(--muted);
-    display:flex;flex-direction:column;gap:6px;
-  }
-  .steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start}
-  .steps li::before{
-    content:counter(s);flex-shrink:0;
-    width:22px;height:22px;border-radius:50%;margin-top:3px;
-    background:var(--a);color:#fff;font-weight:800;font-size:.75rem;
-    display:grid;place-items:center;
-  }
-  .steps b{color:var(--text)}
-
-  /* Section headers & download box */
-  .sub{font-size:.95rem;font-weight:800;margin:1.2rem 0 .6rem}
-  .sub:first-of-type{margin-top:0}
-  .dl-box{
-    margin-top:1.3rem;padding:1.1rem;border-radius:18px;
-    background:var(--soft);border:1px solid var(--line);
-  }
-  .dl-head{display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:800;color:var(--text);margin-bottom:.65rem}
-  .dl-head i{
-    width:26px;height:26px;border-radius:8px;
-    background:var(--a);color:#fff;display:grid;place-items:center;flex-shrink:0;
-  }
-  .dl-head i svg{width:15px;height:15px}
-  .dl-box .sub:first-of-type{margin-top:.25rem}
-  .dl-box .dl{background:var(--card);border-color:var(--line)}
-  .dl-box .dl:hover{border-color:var(--a)}
-  .note{
-    margin:0 0 .8rem;padding:.7rem .9rem;border-radius:12px;
-    background:var(--card);border-right:3px solid var(--sun);
-    font-size:.82rem;color:var(--muted);
-  }
-  .tag{
-    font-size:.68rem;font-weight:800;padding:1px 8px;border-radius:999px;
-    background:var(--a);color:#fff;white-space:nowrap;
-  }
-  .tag.alt{background:transparent;color:var(--muted);border:1px solid var(--line)}
-
-  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px}
-  .dl{
-    display:flex;align-items:center;gap:11px;
-    padding:11px 14px;border-radius:14px;
-    background:var(--soft);border:1px solid transparent;
-    text-decoration:none;font-weight:600;font-size:.88rem;
-  }
-  .dl svg.i{color:var(--a)}
-  .dl .go{margin-right:auto;width:14px;height:14px;color:var(--muted)}
-  .dl:hover{border-color:var(--a);background:var(--card)}
-  .dl:active{background:var(--line)}
-
-  /* Help */
-  .help{
-    margin-top:16px;padding:1.3rem 1.4rem;border-radius:24px;
-    background:var(--text);color:var(--bg);
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;
-  }
-  .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-  .pill{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:9px 16px;border-radius:999px;font-weight:700;font-size:.85rem;text-decoration:none;
-  }
-  .pill svg{width:17px;height:17px}
-  .pill.main{background:var(--sun);color:#2a1700}
-  .pill.alt{border:1.5px solid currentColor}
-  .pill:hover{filter:brightness(1.1)}
-
-  /* Back to Top Button */
-  .back-to-top{
-    position:fixed;bottom:22px;left:22px;z-index:99;
-    width:46px;height:46px;border-radius:50%;
-    background:linear-gradient(135deg,var(--sun),var(--sun2));
-    color:#fff;border:none;cursor:pointer;
-    display:grid;place-items:center;
-    box-shadow:0 4px 14px rgba(255,94,58,.35);
-    opacity:0;visibility:hidden;transform:translateY(10px);
-    transition:opacity .25s ease, visibility .25s ease, transform .25s ease;
-  }
-  .back-to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
-  .back-to-top:hover{filter:brightness(1.08);transform:translateY(-2px)}
-  .back-to-top:active{transform:translateY(0)}
-  .back-to-top svg{width:22px;height:22px}
-
-  footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:1.75rem}
-  a:focus-visible, button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-  @media (max-width:480px){
-    .links{grid-template-columns:1fr}
-    .back-to-top{bottom:16px;left:16px;width:42px;height:42px}
-  }
+*{box-sizing:border-box}
+:root{--ink:#1b2a3a;--muted:#64748b;--line:#e2e8f0;--orange:#ea580c;--soft:#f8fafc}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.9;font-size:16px;
+background:
+ radial-gradient(600px 300px at 85% -60px,rgba(251,191,36,.28),transparent 65%),
+ radial-gradient(700px 340px at 8% 120px,rgba(125,211,252,.30),transparent 65%),
+ linear-gradient(180deg,#fff7ed 0,#f0f9ff 340px,#f6f8fb 700px,#f6f8fb 100%);
+background-attachment:fixed;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 44px}
+a{text-decoration:none;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(234,88,12,.45);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.home{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px;min-height:38px;box-shadow:0 2px 10px rgba(27,42,58,.05);transition:.15s}
+.home:hover{border-color:#fdba74;color:var(--orange)}
+.home svg{width:16px;height:16px;color:var(--orange)}
+.badge{display:flex}
+.badge span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:4px 16px 4px 5px;font-weight:700;font-size:14.5px;min-height:38px;box-shadow:0 2px 10px rgba(27,42,58,.05)}
+.badge i{width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;display:grid;place-items:center;font-style:normal}
+.badge svg{width:15px;height:15px}
+.card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:24px;padding:24px;margin:18px 0 0;box-shadow:0 8px 28px rgba(27,42,58,.06)}
+.card:first-of-type{margin-top:20px;background:linear-gradient(135deg,#fff7ed,#fff 55%);border-color:#fed7aa}
+.head{display:flex;align-items:center;gap:14px}
+.icon{width:52px;height:52px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff;overflow:hidden;box-shadow:0 6px 16px rgba(27,42,58,.14)}
+.icon svg{width:28px;height:28px}
+.icon img{width:52px;height:52px;object-fit:cover;display:block}
+h2{margin:0;font-size:22px;font-weight:800;line-height:1.5}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.7}
+.desc{color:#3f5468;margin:14px 0 16px}
+.grid,.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.btn{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:15px;padding:10px 13px;font-weight:700;font-size:15px;min-height:52px;transition:border-color .15s,background .15s,transform .15s}
+.btn:hover{border-color:var(--accent,#f97316);background:#fff;transform:translateY(-1px)}
+.btn>svg{width:34px;height:34px;flex:none;color:var(--accent,#f97316);background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px}
+.btn .chev{margin-inline-start:auto;color:#a3b2c4;font-size:19px;line-height:1;flex:none}
+.btn small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;line-height:1.7}
+.main-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;font-weight:800;font-size:15.5px;border-radius:13px;padding:9px 20px;min-height:46px;box-shadow:0 6px 16px rgba(234,88,12,.25);transition:.15s}
+.main-btn:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(234,88,12,.3)}
+.main-btn svg{width:19px;height:19px}
+.steps{background:#f0fdfa;border:1px solid #ccfbf1;border-radius:16px;padding:14px 18px;margin:0 0 18px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:7px 0;color:#33455f}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:4px;width:25px;height:25px;border-radius:50%;background:#0d9488;color:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:800}
+h3{font-size:16.5px;margin:20px 0 11px}
+.dlbox{background:#f8fafc;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:20px}
+.dlbox h3{margin-top:0;display:flex;align-items:center;gap:9px}
+.dlbox h3 i{width:29px;height:29px;border-radius:9px;background:#0d9488;color:#fff;display:grid;place-items:center;font-style:normal}
+.dlbox h3 svg{width:16px;height:16px}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:13px;padding:11px 15px;color:#57534e;font-size:14.5px;margin:0 0 4px}
+.dlbox .btn{background:#fff}
+.tag{font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted);white-space:nowrap;background:#fff}
+.tag.rec{background:#0d9488;border-color:#0d9488;color:#fff}
+footer{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;justify-content:center;gap:11px;flex-wrap:wrap;box-shadow:0 8px 28px rgba(27,42,58,.06)}
+footer a{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 22px;font-weight:800;min-height:46px;transition:.15s}
+footer svg{width:17px;height:17px}
+.contact{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#451a03;box-shadow:0 6px 16px rgba(245,158,11,.3)}
+.contact:hover{transform:translateY(-1px)}
+.foot-home{border:1.5px solid #cbd5e1;color:var(--ink)}
+.foot-home:hover{border-color:#fdba74;color:var(--orange)}
+.note{text-align:center;color:var(--muted);font-size:13.5px;margin:18px 0 0}
+#topBtn{position:fixed;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:16px;width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(234,88,12,.38);transition:.2s}
+#topBtn[hidden]{display:none}
+#topBtn svg{width:20px;height:20px}
+@media(max-width:600px){.card{padding:20px 16px}h2{font-size:20px}.icon{width:48px;height:48px}.icon img{width:48px;height:48px}}
+@media(max-width:540px){.grid,.grid2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="wrap">
+  <div class="top"><a class="home" href="https://cafenet55.github.io/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>صفحه اصلی</a>
+  <div class="badge"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg></i>دانلود کن، نصب کن</span></div></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="go" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="play" viewBox="0 0 24 24"><path d="M3 20.5V3.5a1 1 0 011.5-.87l15 8.5a1 1 0 010 1.74l-15 8.5A1 1 0 013 20.5z" fill="currentColor"/></symbol>
-  <symbol id="apple" viewBox="0 0 24 24"><path d="M16.5 12.3c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2-1.4 2.5-.4 6.2 1 8.3.7 1 1.5 2.1 2.6 2 1-.1 1.4-.7 2.7-.7 1.3 0 1.6.7 2.7.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.8-2.2-3.2zM14.4 5.6c.6-.7 1-1.7.9-2.6-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.5.9.1 1.9-.5 2.5-1.2z" fill="currentColor"/></symbol>
-  <symbol id="win" viewBox="0 0 24 24"><path d="M3 5h8v6H3zM13 5h8v6h-8zM3 13h8v6H3zM13 13h8v6h-8z" fill="currentColor"/></symbol>
-  <symbol id="globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15.500 0 18M12 3c-2.5 2.5-2.5 15.500 0 18"/></g></symbol>
-  <symbol id="apk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></g></symbol>
-  <symbol id="desk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></g></symbol>
-  <symbol id="bazaar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10h16l-2 9a1.500 1.500 0 01-1.500 1.200H7.500A1.500 1.500 0 016 19l-2-9z"/><path d="M4 10c2-1.200 4-1.800 8-1.800s6 .6 8 1.800"/><circle cx="9" cy="6" r="1.500"/><circle cx="13.200" cy="5" r="1.500"/><circle cx="16.800" cy="6.400" r="1.500"/></g></symbol>
-  <symbol id="myket" viewBox="0 0 24 24"><path d="M5 9c1.500 4.500 12.500 4.500 14 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-  <symbol id="vid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.500v5l4.500-2.500z" fill="currentColor"/></g></symbol>
-</svg>
-
-<main class="page">
-
-  <!-- Top Navigation (Home link at top-left) -->
-  <nav class="top-nav">
-    <a class="home-btn" href="index.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
-      <span>صفحه اصلی</span>
+  <!-- اپلیکیشن کافی‌نت طلوع -->
+  <section class="card" style="--accent:#f97316">
+    <div class="head">
+      <div class="icon"><img src="https://cafenet55.github.io/images/CafeNet55_Logo.png" alt="اپلیکیشن کافی‌نت طلوع"></div>
+      <div><h2>اپلیکیشن کافی‌نت طلوع</h2><div class="sub">اطلاع‌رسانی و خدمات آنلاین</div></div>
+    </div>
+    <p class="desc">ثبت نام ها رو از دست نده! با نصب اپلیکیشن طلوع به جدیدترین ثبت نام های روز دسترسی خواهید داشت.</p>
+    <a class="main-btn" href="https://cafenet55.github.io/app.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+      مشاهده و دانلود اپلیکیشن
     </a>
-  </nav>
+  </section>
 
-  <header class="hero">
-    <div class="badge"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg></i>دانلود کن، نصب کن</div>
-  </header>
-
-  <div class="apps">
-
-    <!-- CAFENET TOLO APP -->
-    <section class="app tolo">
-      <div class="head">
-        <span class="logo"><img src="https://cafenet55.github.io/images/CafeNet55_Logo.png" alt="اپلیکیشن کافی‌نت طلوع" width="56" height="56" loading="eager"></span>
-        <div><h2>اپلیکیشن کافی‌نت طلوع</h2><small>اطلاع‌رسانی و خدمات آنلاین</small></div>
-      </div>
-      <p class="desc">ثبت نام ها رو از دست نده! با نصب اپلیکیشن طلوع به جدیدترین ثبت نام های روز دسترسی خواهید داشت.</p>
-      <div class="links">
-        <a class="dl" href="https://drive.google.com/file/d/17imRdhZK6MGJdNmjr9mtIFHUtKOg_0Me/view?usp=sharing" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>دانلود از گوگل درایو<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://1drv.ms/u/c/31a3ac943cafb8ee/IQAaQQ8hVnftSJUk2nLFuuGjARUUSNuBqr5ZkmqtwoU_Djg?e=eqgc7l" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>دانلود از وان درایو<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://drive.proton.me/urls/3BHANZ6ERM#1BB8WbFjuTZn" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>دانلود از پروتون درایو<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://github.com/cafenet55/CafeNet55/releases/download/v1.0/CafeNet55.apk" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>دانلود از گیتهاب<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://t.me/CafeNet55/20167" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>دانلود از تلگرام<svg class="go"><use href="#go"/></svg></a>
-      </div>
-    </section>
-
-    <!-- TELEGRAM -->
-    <section class="app tg">
-      <div class="head">
-        <span class="logo"><svg viewBox="0 0 240 240"><path d="M56 108l128-49c6-2 11 1 9 10l-22 105c-2 8-7 10-14 6l-38-28-18 17c-2 2-4 3-7 3l3-38 68-62c3-3-1-4-4-2l-84 53-36-11c-8-3-8-8 2-11z" fill="#fff"/></svg></span>
-        <div><h2>تلگرام</h2><small>پیام‌رسان اصلی</small></div>
-      </div>
-      <p class="desc">سریع، امن و بدون محدودیت؛ گروه، کانال و تماس صوتی/تصویری در یک اپلیکیشن سبک.</p>
-      <div class="links">
-        <a class="dl" href="https://telegram.org/dl/android" target="_blank" rel="noopener"><svg class="i"><use href="#play"/></svg>گوگل‌پلی (اندروید)<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://drive.proton.me/urls/C1BZ71VA84#VDBK7gypd4vs" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>نسخه اندروید از پروتون درایو (لینک دانلود فیلتر نیست، بدون فیلترشکن بگیرید)<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://telegram.org/dl/android/apk" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>نسخه اندروید از وب‌سایت رسمی تلگرام (فیلتر است با فیلتر،شکن باز شود)<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://telegram.org/dl/ios" target="_blank" rel="noopener"><svg class="i"><use href="#apple"/></svg>اپ‌استور (آیفون)<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://desktop.telegram.org" target="_blank" rel="noopener"><svg class="i"><use href="#win"/></svg>ویندوز / مک<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://web.telegram.org" target="_blank" rel="noopener"><svg class="i"><use href="#globe"/></svg>نسخه وب<svg class="go"><use href="#go"/></svg></a>
-      </div>
-    </section>
-
-    <!-- INSTAGRAM -->
-    <section class="app ig">
-      <div class="head">
-        <span class="logo"><svg viewBox="0 0 240 240" fill="none" stroke="#fff"><rect x="46" y="46" width="148" height="148" rx="40" stroke-width="16"/><circle cx="120" cy="120" r="34" stroke-width="16"/><circle cx="162" cy="78" r="10" fill="#fff" stroke="none"/></svg></span>
-        <div><h2>اینستاگرام</h2><small>شبکه اجتماعی</small></div>
-      </div>
-      <p class="desc">عکس، ریلز و استوری؛ جایی برای دنبال‌کردن علاقه‌مندی‌ها و در ارتباط بودن با دوستانت.</p>
-      <div class="links">
-        <a class="dl" href="https://play.google.com/store/apps/details?id=com.instagram.android" target="_blank" rel="noopener"><svg class="i"><use href="#play"/></svg>گوگل‌پلی (اندروید)<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://apps.apple.com/app/instagram/id389801252" target="_blank" rel="noopener"><svg class="i"><use href="#apple"/></svg>اپ‌استور (آیفون)<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://www.instagram.com" target="_blank" rel="noopener"><svg class="i"><use href="#globe"/></svg>نسخه وب<svg class="go"><use href="#go"/></svg></a>
-      </div>
-    </section>
-
-    <!-- TIKTOK -->
-    <section class="app tt">
-      <div class="head">
-        <span class="logo"><svg viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M15.4 4.2c.3 2.4 1.7 3.9 4 4.1v2.5c-1.500 0-2.800-.4-4-1.200v5.500a5 5 0 11-5-5c.3 0 .6 0 .9.1v2.600a2.500 2.500 0 10 1.600 2.300V4.200z" stroke="#25f4ee" transform="translate(-.7 .6)"/><path d="M15.400 4.200c.3 2.400 1.700 3.900 4 4.100v2.5c-1.500 0-2.800-.4-4-1.200v5.500a5 5 0 11-5-5c.3 0 .6 0 .9.1v2.600a2.500 2.500 0 101.600 2.300V4.200z" stroke="#fe2c55" transform="translate(.7 -.6)"/><path d="M15.400 4.200c.3 2.400 1.700 3.900 4 4.100v2.5c-1.500 0-2.800-.4-4-1.200v5.500a5 5 0 11-5-5c.3 0 .6 0 .9.1v2.600a2.500 2.500 0 101.600 2.300V4.200z" stroke="#fff"/></g></svg></span>
-        <div><h2>تیک‌تاک</h2><small>ویدیوهای کوتاه</small></div>
-      </div>
-      <p class="desc">ویدیوهای کوتاه، سرگرمی و آموزش؛ هر چیزی که به آن علاقه داری را در چند ثانیه پیدا کن.</p>
-      <div class="links">
-        <a class="dl" href="https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically" target="_blank" rel="noopener"><svg class="i"><use href="#play"/></svg>گوگل‌پلی (اندروید)<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://apps.apple.com/app/tiktok/id835599320" target="_blank" rel="noopener"><svg class="i"><use href="#apple"/></svg>اپ‌استور (آیفون)<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://www.tiktok.com" target="_blank" rel="noopener"><svg class="i"><use href="#globe"/></svg>نسخه وب<svg class="go"><use href="#go"/></svg></a>
-      </div>
-    </section>
-
-    <!-- EITAA -->
-    <section class="app et">
-      <div class="head">
-        <span class="logo"><img src="https://cafenet55.github.io/images/Eitaa_Logo.png" alt="ایتا" width="38" height="38" loading="lazy"></span>
-        <div><h2>ایتا</h2><small>پیام‌رسان داخلی</small></div>
-      </div>
-      <p class="desc">به‌عنوان یک گزینه‌ی مکمل و پایدار، ایتا را هم نصب کن تا در هر شرایطی ارتباطت قطع نشود.</p>
-      <div class="links">
-        <a class="dl" href="https://cafebazaar.ir/app/ir.eitaa.messenger/" target="_blank" rel="noopener"><svg class="i"><use href="#bazaar"/></svg>کافه‌بازار (اندروید)<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://myket.ir/app/ir.eitaa.messenger" target="_blank" rel="noopener"><svg class="i"><use href="#myket"/></svg>مایکت (اندروید)<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://eitaa.com/app/apk" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>دریافت مستقیم اندروید APK<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://eitaa.com/app/win" target="_blank" rel="noopener"><svg class="i"><use href="#win"/></svg>ویندوز<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://web.eitaa.com" target="_blank" rel="noopener"><svg class="i"><use href="#globe"/></svg>نسخه وب<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://eitaa.com/desktop" target="_blank" rel="noopener"><svg class="i"><use href="#desk"/></svg>مک، لینوکس و سایر نسخه‌ها<svg class="go"><use href="#go"/></svg></a>
-      </div>
-    </section>
-
-    <!-- CAMSCANNER -->
-    <section class="app cs">
-      <div class="head">
-        <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><path d="M4 12h16"/></svg></span>
-        <div><h2>کم‌اسکنر</h2><small>CamScanner · پرینت با کیفیت بالا</small></div>
-      </div>
-      <p class="desc">اگر فایلت روی کاغذ است یا فقط عکس داری، با کم‌اسکنر (CamScanner) تصویر تمیز و خروجی PDF بگیر و برای ما بفرست. کیفیت پرینت از عکس معمولی گوشی بسیار بهتر خواهد بود.</p>
-      <ol class="steps">
-        <li><span>نرم‌افزار کم‌اسکنر را از بخش دانلود پایین نصب کن.</span></li>
-        <li><span>هنگام تصویربرداری، حالت فیلتر را روی <b>مجیک کالر (Magic Color)</b> بگذار تا تصویر شفاف و بدون سایه و لکه شود.</span></li>
-        <li><span>پس از اسکن، <b>خروجی را به‌صورت PDF</b> ذخیره یا اشتراک‌گذاری کن.</span></li>
-        <li><span>فایل PDF را از طریق یکی از پیام‌رسان‌ها برای ما بفرست.</span></li>
-      </ol>
-
-      <h3 class="sub">🎬 آموزش کم‌اسکنر</h3>
-      <div class="links">
-        <a class="dl" href="https://drive.proton.me/urls/G65CV7G530#KTWUtcTEAkyS" target="_blank" rel="noopener"><svg class="i"><use href="#vid"/></svg>پروتون درایو<svg class="go"><use href="#go"/></svg></a>
-        <a class="dl" href="https://t.me/CafeNet55/19811" target="_blank" rel="noopener"><svg class="i"><use href="#vid"/></svg>تلگرام<svg class="go"><use href="#go"/></svg></a>
-      </div>
-
-      <div class="dl-box">
-        <div class="dl-head">
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg></i>
-          <span>بخش دانلود کم‌اسکنر</span>
-        </div>
-        <p class="note">⚠️ ممکن است سایت لایت فیلتر باشد. نسخه‌های مود شده (پولی) در سایت لایت و فارسروید موجود است. نسخه پیشنهادی ما سایت لایت است.</p>
-
-        <h3 class="sub">نسخه اندروید</h3>
-        <div class="links">
-          <a class="dl" href="https://liteapks.com/camscanner.html" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>سایت لایت <span class="tag">پیشنهادی</span> <span class="tag alt">نسخه مود</span><svg class="go"><use href="#go"/></svg></a>
-          <a class="dl" href="https://www.farsroid.com/camscanner-android" target="_blank" rel="noopener"><svg class="i"><use href="#apk"/></svg>فارسروید <span class="tag alt">نسخه مود</span><svg class="go"><use href="#go"/></svg></a>
-          <a class="dl" href="https://myket.ir/app/com.intsig.camscanner" target="_blank" rel="noopener"><svg class="i"><use href="#myket"/></svg>مایکت<svg class="go"><use href="#go"/></svg></a>
-          <a class="dl" href="https://cafebazaar.ir/app/com.intsig.camscanner" target="_blank" rel="noopener"><svg class="i"><use href="#bazaar"/></svg>کافه‌بازار<svg class="go"><use href="#go"/></svg></a>
-          <a class="dl" href="https://play.google.com/store/apps/details?id=com.intsig.camscanner" target="_blank" rel="noopener"><svg class="i"><use href="#play"/></svg>گوگل‌پلی<svg class="go"><use href="#go"/></svg></a>
-        </div>
-
-        <h3 class="sub">نسخه آیفون</h3>
-        <div class="links">
-          <a class="dl" href="https://apps.apple.com/us/app/camscanner-pdf-scanner-app/id388627783" target="_blank" rel="noopener"><svg class="i"><use href="#apple"/></svg>اپ‌استور<svg class="go"><use href="#go"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <section class="help">
-    <div class="btns">
-      <a class="pill main" href="https://cafenet55.github.io/contact.html" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H8l-5 4V6a1 1 0 011-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>تماس با ما</a>
-      <a class="pill alt" href="index.html">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l-6 6 6 6M4 12h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>صفحه اصلی</a>
+  <!-- تلگرام -->
+  <section class="card" style="--accent:#229ed9">
+    <div class="head">
+      <div class="icon" style="background:#229ed9"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.66 12.68 1.85 11.18c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.35 1.55z"/></svg></div>
+      <div><h2>تلگرام</h2><div class="sub">پیام‌رسان اصلی</div></div>
+    </div>
+    <p class="desc">سریع، امن و بدون محدودیت؛ گروه، کانال و تماس صوتی/تصویری در یک اپلیکیشن سبک.</p>
+    <div class="grid">
+      <a class="btn" href="https://telegram.org/dl/android"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>گوگل‌پلی (اندروید)<span class="chev">‹</span></a>
+      <a class="btn" href="https://drive.proton.me/urls/C1BZ71VA84#VDBK7gypd4vs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>نسخه اندروید از پروتون درایو<small>(لینک دانلود فیلتر نیست، بدون فیلترشکن بگیرید)</small></span><span class="chev">‹</span></a>
+      <a class="btn" href="https://telegram.org/dl/android/apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>نسخه اندروید از وب‌سایت رسمی تلگرام<small>(فیلتر است با فیلتر،شکن باز شود)</small></span><span class="chev">‹</span></a>
+      <a class="btn" href="https://telegram.org/dl/ios"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.7zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.6 2.8-1.4z"/></svg>اپ‌استور (آیفون)<span class="chev">‹</span></a>
+      <a class="btn" href="https://desktop.telegram.org/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>ویندوز / مک<span class="chev">‹</span></a>
+      <a class="btn" href="https://web.telegram.org/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>نسخه وب<span class="chev">‹</span></a>
     </div>
   </section>
 
-  <footer>لینک‌های دانلود مستقیم هستند؛ نسخه‌های مود (در صورت وجود) غیررسمی‌اند.</footer>
-</main>
+  <!-- اینستاگرام -->
+  <section class="card" style="--accent:#e1306c">
+    <div class="head">
+      <div class="icon" style="background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></div>
+      <div><h2>اینستاگرام</h2><div class="sub">شبکه اجتماعی</div></div>
+    </div>
+    <p class="desc">عکس، ریلز و استوری؛ جایی برای دنبال‌کردن علاقه‌مندی‌ها و در ارتباط بودن با دوستانت.</p>
+    <div class="grid">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.instagram.android"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>گوگل‌پلی (اندروید)<span class="chev">‹</span></a>
+      <a class="btn" href="https://apps.apple.com/app/instagram/id389801252"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.7zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.6 2.8-1.4z"/></svg>اپ‌استور (آیفون)<span class="chev">‹</span></a>
+      <a class="btn" href="https://www.instagram.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>نسخه وب<span class="chev">‹</span></a>
+    </div>
+  </section>
 
-<!-- Back to Top Button (bottom-left) -->
-<button type="button" class="back-to-top" id="backToTop" aria-label="بازگشت به بالای صفحه">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M18 15l-6-6-6 6"/>
-  </svg>
-</button>
+  <!-- تیک‌تاک -->
+  <section class="card" style="--accent:#fe2c55">
+    <div class="head">
+      <div class="icon" style="background:#111"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.2 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-2.9.8-2.9 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.1 2.7-3V3h3z"/></svg></div>
+      <div><h2>تیک‌تاک</h2><div class="sub">ویدیوهای کوتاه</div></div>
+    </div>
+    <p class="desc">ویدیوهای کوتاه، سرگرمی و آموزش؛ هر چیزی که به آن علاقه داری را در چند ثانیه پیدا کن.</p>
+    <div class="grid">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>گوگل‌پلی (اندروید)<span class="chev">‹</span></a>
+      <a class="btn" href="https://apps.apple.com/app/tiktok/id835599320"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.7zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.6 2.8-1.4z"/></svg>اپ‌استور (آیفون)<span class="chev">‹</span></a>
+      <a class="btn" href="https://www.tiktok.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>نسخه وب<span class="chev">‹</span></a>
+    </div>
+  </section>
 
+  <!-- ایتا -->
+  <section class="card" style="--accent:#f26522">
+    <div class="head">
+      <div class="icon" style="background:#fff;border:1px solid var(--line)"><img src="https://cafenet55.github.io/images/Eitaa_Logo.png" alt="ایتا"></div>
+      <div><h2>ایتا</h2><div class="sub">پیام‌رسان داخلی</div></div>
+    </div>
+    <p class="desc">به‌عنوان یک گزینه‌ی مکمل و پایدار، ایتا را هم نصب کن تا در هر شرایطی ارتباطت قطع نشود.</p>
+    <div class="grid">
+      <a class="btn" href="https://cafebazaar.ir/app/ir.eitaa.messenger/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>کافه‌بازار (اندروید)<span class="chev">‹</span></a>
+      <a class="btn" href="https://myket.ir/app/ir.eitaa.messenger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9c2.5 3 5.2 4.5 8 4.5S17.5 12 20 9"/></svg>مایکت (اندروید)<span class="chev">‹</span></a>
+      <a class="btn" href="https://eitaa.com/app/apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>دریافت مستقیم اندروید APK<span class="chev">‹</span></a>
+      <a class="btn" href="https://eitaa.com/app/win"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>ویندوز<span class="chev">‹</span></a>
+      <a class="btn" href="https://web.eitaa.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>نسخه وب<span class="chev">‹</span></a>
+      <a class="btn" href="https://eitaa.com/desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>مک، لینوکس و سایر نسخه‌ها<span class="chev">‹</span></a>
+    </div>
+  </section>
+
+  <!-- کم‌اسکنر -->
+  <section class="card" style="--accent:#0d9488">
+    <div class="head">
+      <div class="icon" style="background:linear-gradient(135deg,#14b8a6,#0284c7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/></svg></div>
+      <div><h2>کم‌اسکنر</h2><div class="sub">CamScanner · پرینت با کیفیت بالا</div></div>
+    </div>
+    <p class="desc">اگر فایلت روی کاغذ است یا فقط عکس داری، با کم‌اسکنر (CamScanner) تصویر تمیز و خروجی PDF بگیر و برای ما بفرست. کیفیت پرینت از عکس معمولی گوشی بسیار بهتر خواهد بود.</p>
+    <ol class="steps">
+      <li>نرم‌افزار کم‌اسکنر را از بخش دانلود پایین نصب کن.</li>
+      <li>هنگام تصویربرداری، حالت فیلتر را روی <b>مجیک کالر (Magic Color)</b> بگذار تا تصویر شفاف و بدون سایه و لکه شود.</li>
+      <li>پس از اسکن، <b>خروجی را به‌صورت PDF</b> ذخیره یا اشتراک‌گذاری کن.</li>
+      <li>فایل PDF را از طریق یکی از پیام‌رسان‌ها برای ما بفرست.</li>
+    </ol>
+    <h3>🎬 آموزش کم‌اسکنر</h3>
+    <div class="grid2">
+      <a class="btn" href="https://drive.proton.me/urls/G65CV7G530#KTWUtcTEAkyS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>پروتون درایو<span class="chev">‹</span></a>
+      <a class="btn" href="https://t.me/CafeNet55/19811"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>تلگرام<span class="chev">‹</span></a>
+    </div>
+    <div class="dlbox">
+      <h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg></i>بخش دانلود کم‌اسکنر</h3>
+      <p class="warn">⚠️ ممکن است سایت لایت فیلتر باشد. نسخه‌های مود شده (پولی) در سایت لایت و فارسروید موجود است. نسخه پیشنهادی ما سایت لایت است.</p>
+      <h3>نسخه اندروید</h3>
+      <div class="grid2">
+        <a class="btn" href="https://liteapks.com/camscanner.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>سایت لایت <span class="tag rec">پیشنهادی</span><span class="tag">نسخه مود</span><span class="chev">‹</span></a>
+        <a class="btn" href="https://www.farsroid.com/camscanner-android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>فارسروید <span class="tag">نسخه مود</span><span class="chev">‹</span></a>
+        <a class="btn" href="https://myket.ir/app/com.intsig.camscanner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9c2.5 3 5.2 4.5 8 4.5S17.5 12 20 9"/></svg>مایکت<span class="chev">‹</span></a>
+        <a class="btn" href="https://cafebazaar.ir/app/com.intsig.camscanner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>کافه‌بازار<span class="chev">‹</span></a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.intsig.camscanner"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>گوگل‌پلی<span class="chev">‹</span></a>
+      </div>
+      <h3>نسخه آیفون</h3>
+      <div class="grid2">
+        <a class="btn" href="https://apps.apple.com/us/app/camscanner-pdf-scanner-app/id388627783"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.7zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.6 2.8-1.4z"/></svg>اپ‌استور<span class="chev">‹</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a class="contact" href="https://cafenet55.github.io/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H8l-5 4V6a1 1 0 0 1 1-1z"/></svg>تماس با ما</a>
+    <a class="foot-home" href="https://cafenet55.github.io/">صفحه اصلی<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M4 12h16"/></svg></a>
+  </footer>
+  <p class="note">لینک‌های دانلود مستقیم هستند؛ نسخه‌های مود (در صورت وجود) غیررسمی‌اند.</p>
+</div>
+<button id="topBtn" hidden aria-label="بازگشت به بالا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button>
 <script>
-  const backToTopBtn = document.getElementById('backToTop');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 300) {
-      backToTopBtn.classList.add('show');
-    } else {
-      backToTopBtn.classList.remove('show');
-    }
-  });
-  backToTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+var b=document.getElementById('topBtn');
+addEventListener('scroll',function(){b.hidden=scrollY<=500},{passive:true});
+b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
 </script>
 </body>
 </html>
